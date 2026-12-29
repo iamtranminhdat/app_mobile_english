@@ -1,0 +1,1389 @@
+{
+  "lessons": [
+    {
+      "id": "daily-routine",
+      "title": "Daily routine",
+      "subtitle": "Một ngày của tôi",
+      "level": "A1 · Cơ bản",
+      "cefrLevel": "A1",
+      "minutes": 18,
+      "icon": "sunny-outline",
+      "color": "#FFE7C3",
+      "progress": 68,
+      "words": [
+        "wake up",
+        "brush",
+        "take a shower",
+        "get dressed",
+        "breakfast",
+        "make the bed",
+        "leave home",
+        "commute",
+        "work",
+        "usually",
+        "schedule",
+        "alarm clock"
+      ],
+      "grammar": "Thì hiện tại đơn"
+    },
+    {
+      "id": "at-the-cafe",
+      "title": "At the café",
+      "subtitle": "Gọi món tự tin",
+      "level": "A1 · Cơ bản",
+      "cefrLevel": "A1",
+      "minutes": 15,
+      "icon": "cafe-outline",
+      "color": "#E8E5FF",
+      "progress": 25,
+      "words": [
+        "menu",
+        "order",
+        "barista",
+        "coffee",
+        "tea",
+        "cup",
+        "milk",
+        "sugar",
+        "cake",
+        "table",
+        "bill",
+        "tip"
+      ],
+      "grammar": "Danh từ đếm được"
+    },
+    {
+      "id": "weekend-plans",
+      "title": "Weekend plans",
+      "subtitle": "Cuối tuần này làm gì?",
+      "level": "A2 · Sơ trung cấp",
+      "cefrLevel": "A2",
+      "minutes": 22,
+      "icon": "bicycle-outline",
+      "color": "#DDF2E8",
+      "progress": 0,
+      "words": [
+        "weekend",
+        "plan",
+        "hike",
+        "park",
+        "visit",
+        "friend",
+        "movie",
+        "cinema",
+        "picnic",
+        "free time",
+        "relax"
+      ],
+      "grammar": "Tương lai gần"
+    },
+    {
+      "id": "travel-stories",
+      "title": "Travel stories",
+      "subtitle": "Kể chuyện du lịch",
+      "level": "A2 · Sơ trung cấp",
+      "cefrLevel": "A2",
+      "minutes": 20,
+      "icon": "airplane-outline",
+      "color": "#FDE2E2",
+      "progress": 0,
+      "words": [
+        "journey",
+        "ticket",
+        "passport",
+        "suitcase",
+        "luggage",
+        "hotel",
+        "arrive",
+        "depart",
+        "explore",
+        "map",
+        "airport",
+        "souvenir"
+      ],
+      "grammar": "Thì quá khứ đơn"
+    },
+    {
+      "id": "workplace-communication",
+      "title": "Workplace communication",
+      "subtitle": "Giao tiếp nơi công sở",
+      "level": "B1 · Trung cấp",
+      "cefrLevel": "B1",
+      "minutes": 25,
+      "icon": "briefcase-outline",
+      "color": "#D9EFE5",
+      "progress": 0,
+      "words": [
+        "negotiate",
+        "deadline",
+        "colleague",
+        "responsibility",
+        "feedback",
+        "promotion",
+        "efficient",
+        "report",
+        "resign",
+        "workload"
+      ],
+      "grammar": "Động từ khuyết thiếu trong công việc"
+    },
+    {
+      "id": "digital-world",
+      "title": "The digital world",
+      "subtitle": "Công nghệ và đời sống số",
+      "level": "B2 · Trên trung cấp",
+      "cefrLevel": "B2",
+      "minutes": 28,
+      "icon": "laptop-outline",
+      "color": "#E4E0FA",
+      "progress": 0,
+      "words": [
+        "privacy",
+        "algorithm",
+        "misinformation",
+        "subscription",
+        "data breach",
+        "encryption",
+        "platform",
+        "digital footprint",
+        "verify",
+        "cyberattack"
+      ],
+      "grammar": "Câu bị động và cách diễn đạt trang trọng"
+    },
+    {
+      "id": "climate-solutions",
+      "title": "Climate solutions",
+      "subtitle": "Môi trường và giải pháp khí hậu",
+      "level": "C1 · Nâng cao",
+      "cefrLevel": "C1",
+      "minutes": 30,
+      "icon": "leaf-outline",
+      "color": "#D9EBDD",
+      "progress": 0,
+      "words": [
+        "biodiversity",
+        "emissions",
+        "renewable energy",
+        "conservation",
+        "ecosystem",
+        "sustainable",
+        "mitigate",
+        "drought",
+        "legislation",
+        "carbon footprint"
+      ],
+      "grammar": "Ngôn ngữ lập luận và nguyên nhân – kết quả"
+    },
+    {
+      "id": "ideas-and-culture",
+      "title": "Ideas and culture",
+      "subtitle": "Ý tưởng, văn hóa và tranh luận",
+      "level": "C2 · Thành thạo",
+      "cefrLevel": "C2",
+      "minutes": 32,
+      "icon": "library-outline",
+      "color": "#F1DFEA",
+      "progress": 0,
+      "words": [
+        "ambiguous",
+        "nuance",
+        "implication",
+        "perspective",
+        "articulate",
+        "consensus",
+        "inherent",
+        "controversial",
+        "sophisticated",
+        "profound"
+      ],
+      "grammar": "Sắc thái nghĩa và lập luận nâng cao"
+    },
+    {
+      "id": "introducing-yourself",
+      "title": "Meet and greet",
+      "subtitle": "Giới thiệu bản thân",
+      "level": "A1 · Cơ bản",
+      "cefrLevel": "A1",
+      "minutes": 14,
+      "icon": "person-outline",
+      "color": "#DDEEFF",
+      "progress": 0,
+      "words": [
+        "first name",
+        "surname",
+        "nationality",
+        "hometown",
+        "address",
+        "phone number",
+        "occupation",
+        "nice to meet you"
+      ],
+      "grammar": "Đại từ nhân xưng và động từ to be"
+    },
+    {
+      "id": "shopping-for-clothes",
+      "title": "Shopping for clothes",
+      "subtitle": "Chọn quần áo phù hợp",
+      "level": "A2 · Sơ trung cấp",
+      "cefrLevel": "A2",
+      "minutes": 20,
+      "icon": "shirt-outline",
+      "color": "#FFE8D7",
+      "progress": 0,
+      "words": [
+        "fitting room",
+        "size",
+        "fit",
+        "cashier",
+        "receipt",
+        "exchange",
+        "discount",
+        "try on"
+      ],
+      "grammar": "So sánh hơn và câu hỏi lịch sự"
+    },
+    {
+      "id": "healthy-habits",
+      "title": "Healthy habits",
+      "subtitle": "Xây dựng thói quen lành mạnh",
+      "level": "B1 · Trung cấp",
+      "cefrLevel": "B1",
+      "minutes": 24,
+      "icon": "fitness-outline",
+      "color": "#DDF4EA",
+      "progress": 0,
+      "words": [
+        "balanced diet",
+        "hydration",
+        "workout",
+        "well-being",
+        "discipline",
+        "sufficient",
+        "preventive",
+        "sedentary"
+      ],
+      "grammar": "Đưa lời khuyên với should, ought to và had better"
+    },
+    {
+      "id": "urban-living",
+      "title": "The changing city",
+      "subtitle": "Đô thị và chất lượng sống",
+      "level": "B2 · Trên trung cấp",
+      "cefrLevel": "B2",
+      "minutes": 27,
+      "icon": "business-outline",
+      "color": "#E6E3FA",
+      "progress": 0,
+      "words": [
+        "urbanization",
+        "infrastructure",
+        "zoning",
+        "housing",
+        "density",
+        "pedestrian",
+        "redevelopment",
+        "livability"
+      ],
+      "grammar": "Mệnh đề quan hệ và cách diễn đạt nguyên nhân"
+    },
+    {
+      "id": "ethical-ai",
+      "title": "Ethics of artificial intelligence",
+      "subtitle": "Đạo đức trong trí tuệ nhân tạo",
+      "level": "C1 · Nâng cao",
+      "cefrLevel": "C1",
+      "minutes": 31,
+      "icon": "hardware-chip-outline",
+      "color": "#E3E9FF",
+      "progress": 0,
+      "words": [
+        "accountability",
+        "algorithmic bias",
+        "transparency",
+        "autonomy",
+        "oversight",
+        "deployment",
+        "consent",
+        "safeguard"
+      ],
+      "grammar": "Ngôn ngữ đánh giá, nhượng bộ và phản biện"
+    },
+    {
+      "id": "language-and-identity",
+      "title": "Language and identity",
+      "subtitle": "Ngôn ngữ, bản sắc và xã hội",
+      "level": "C2 · Thành thạo",
+      "cefrLevel": "C2",
+      "minutes": 34,
+      "icon": "chatbubbles-outline",
+      "color": "#F5E2EE",
+      "progress": 0,
+      "words": [
+        "vernacular",
+        "discourse",
+        "heritage",
+        "bilingualism",
+        "affiliation",
+        "homogenization",
+        "marginalize",
+        "intergenerational"
+      ],
+      "grammar": "Sắc thái văn phong và cấu trúc nhấn mạnh nâng cao"
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "wake-up",
+      "word": "wake up",
+      "type": "phrasal verb",
+      "pron": "/weɪk ʌp/",
+      "meaning": "thức dậy",
+      "example": "I wake up at seven every morning.",
+      "emoji": "🌅",
+      "topic": "daily-routine"
+    },
+    {
+      "id": "brush",
+      "word": "brush",
+      "type": "verb",
+      "pron": "/brʌʃ/",
+      "meaning": "chải, đánh răng",
+      "example": "She brushes her teeth after breakfast.",
+      "emoji": "🪥",
+      "topic": "daily-routine"
+    },
+    {
+      "id": "breakfast",
+      "word": "breakfast",
+      "type": "noun",
+      "pron": "/ˈbrekfəst/",
+      "meaning": "bữa sáng",
+      "example": "We have breakfast together.",
+      "emoji": "🥐",
+      "topic": "daily-routine"
+    },
+    {
+      "id": "commute",
+      "word": "commute",
+      "type": "verb",
+      "pron": "/kəˈmjuːt/",
+      "meaning": "đi làm hằng ngày",
+      "example": "He commutes by bus.",
+      "emoji": "🚌",
+      "topic": "daily-routine"
+    },
+    {
+      "id": "usually",
+      "word": "usually",
+      "type": "adverb",
+      "pron": "/ˈjuːʒuəli/",
+      "meaning": "thường xuyên",
+      "example": "I usually read before bed.",
+      "emoji": "📖",
+      "topic": "daily-routine"
+    },
+    {
+      "id": "schedule",
+      "word": "schedule",
+      "type": "noun",
+      "pron": "/ˈskedʒuːl/",
+      "meaning": "lịch trình",
+      "example": "My schedule is quite busy today.",
+      "emoji": "🗓️",
+      "topic": "daily-routine"
+    },
+    {
+      "id": "shower",
+      "word": "take a shower",
+      "type": "phrase",
+      "pron": "/teɪk ə ˈʃaʊər/",
+      "meaning": "tắm vòi sen",
+      "example": "I take a shower before work.",
+      "emoji": "🚿",
+      "topic": "daily-routine"
+    },
+    {
+      "id": "get-dressed",
+      "word": "get dressed",
+      "type": "phrase",
+      "pron": "/ɡet drest/",
+      "meaning": "mặc quần áo",
+      "example": "He gets dressed after breakfast.",
+      "emoji": "👕",
+      "topic": "daily-routine"
+    },
+    {
+      "id": "leave-home",
+      "word": "leave home",
+      "type": "phrase",
+      "pron": "/liːv həʊm/",
+      "meaning": "rời khỏi nhà",
+      "example": "We leave home at eight o’clock.",
+      "emoji": "🚪",
+      "topic": "daily-routine"
+    },
+    {
+      "id": "work",
+      "word": "work",
+      "type": "noun / verb",
+      "pron": "/wɜːrk/",
+      "meaning": "công việc; làm việc",
+      "example": "She starts work at nine.",
+      "emoji": "💼",
+      "topic": "daily-routine"
+    },
+    {
+      "id": "make-the-bed",
+      "word": "make the bed",
+      "type": "phrase",
+      "pron": "/meɪk ðə bed/",
+      "meaning": "dọn giường",
+      "example": "I make the bed before I leave home.",
+      "emoji": "🛏️",
+      "topic": "daily-routine"
+    },
+    {
+      "id": "alarm-clock",
+      "word": "alarm clock",
+      "type": "noun",
+      "pron": "/əˈlɑːrm klɒk/",
+      "meaning": "đồng hồ báo thức",
+      "example": "My alarm clock rings at six thirty.",
+      "emoji": "⏰",
+      "topic": "daily-routine"
+    },
+    {
+      "id": "menu",
+      "word": "menu",
+      "type": "noun",
+      "pron": "/ˈmenjuː/",
+      "meaning": "thực đơn",
+      "example": "Could I see the menu, please?",
+      "emoji": "📖",
+      "topic": "at-the-cafe"
+    },
+    {
+      "id": "order",
+      "word": "order",
+      "type": "verb / noun",
+      "pron": "/ˈɔːrdər/",
+      "meaning": "gọi món; món đã gọi",
+      "example": "I’d like to order a coffee.",
+      "emoji": "📝",
+      "topic": "at-the-cafe"
+    },
+    {
+      "id": "barista",
+      "word": "barista",
+      "type": "noun",
+      "pron": "/bəˈriːstə/",
+      "meaning": "nhân viên pha chế cà phê",
+      "example": "The barista made me a latte.",
+      "emoji": "🧑‍🍳",
+      "topic": "at-the-cafe"
+    },
+    {
+      "id": "coffee",
+      "word": "coffee",
+      "type": "noun",
+      "pron": "/ˈkɒfi/",
+      "meaning": "cà phê",
+      "example": "Can I have a cup of coffee?",
+      "emoji": "☕",
+      "topic": "at-the-cafe"
+    },
+    {
+      "id": "tea",
+      "word": "tea",
+      "type": "noun",
+      "pron": "/tiː/",
+      "meaning": "trà",
+      "example": "She ordered hot tea.",
+      "emoji": "🫖",
+      "topic": "at-the-cafe"
+    },
+    {
+      "id": "cup",
+      "word": "cup",
+      "type": "noun",
+      "pron": "/kʌp/",
+      "meaning": "tách; cốc",
+      "example": "A cup of tea, please.",
+      "emoji": "🥤",
+      "topic": "at-the-cafe"
+    },
+    {
+      "id": "milk",
+      "word": "milk",
+      "type": "noun",
+      "pron": "/mɪlk/",
+      "meaning": "sữa",
+      "example": "Would you like milk in your coffee?",
+      "emoji": "🥛",
+      "topic": "at-the-cafe"
+    },
+    {
+      "id": "sugar",
+      "word": "sugar",
+      "type": "noun",
+      "pron": "/ˈʃʊɡər/",
+      "meaning": "đường",
+      "example": "I take my coffee without sugar.",
+      "emoji": "🍬",
+      "topic": "at-the-cafe"
+    },
+    {
+      "id": "cake",
+      "word": "cake",
+      "type": "noun",
+      "pron": "/keɪk/",
+      "meaning": "bánh ngọt",
+      "example": "We shared a piece of chocolate cake.",
+      "emoji": "🍰",
+      "topic": "at-the-cafe"
+    },
+    {
+      "id": "table",
+      "word": "table",
+      "type": "noun",
+      "pron": "/ˈteɪbəl/",
+      "meaning": "bàn",
+      "example": "Is this table free?",
+      "emoji": "🪑",
+      "topic": "at-the-cafe"
+    },
+    {
+      "id": "bill",
+      "word": "bill",
+      "type": "noun",
+      "pron": "/bɪl/",
+      "meaning": "hóa đơn",
+      "example": "Could we have the bill, please?",
+      "emoji": "🧾",
+      "topic": "at-the-cafe"
+    },
+    {
+      "id": "tip",
+      "word": "tip",
+      "type": "noun",
+      "pron": "/tɪp/",
+      "meaning": "tiền boa",
+      "example": "We left a small tip for the waiter.",
+      "emoji": "💵",
+      "topic": "at-the-cafe"
+    },
+    {
+      "id": "weekend",
+      "word": "weekend",
+      "type": "noun",
+      "pron": "/ˌwiːkˈend/",
+      "meaning": "cuối tuần",
+      "example": "What are you doing this weekend?",
+      "emoji": "🗓️",
+      "topic": "weekend-plans"
+    },
+    {
+      "id": "plan",
+      "word": "plan",
+      "type": "noun / verb",
+      "pron": "/plæn/",
+      "meaning": "kế hoạch; lên kế hoạch",
+      "example": "We plan to visit the new park.",
+      "emoji": "📝",
+      "topic": "weekend-plans"
+    },
+    {
+      "id": "hike",
+      "word": "hike",
+      "type": "noun / verb",
+      "pron": "/haɪk/",
+      "meaning": "đi bộ đường dài",
+      "example": "Let’s go for a hike on Saturday.",
+      "emoji": "🥾",
+      "topic": "weekend-plans"
+    },
+    {
+      "id": "park",
+      "word": "park",
+      "type": "noun",
+      "pron": "/pɑːrk/",
+      "meaning": "công viên",
+      "example": "We can have a picnic in the park.",
+      "emoji": "🌳",
+      "topic": "weekend-plans"
+    },
+    {
+      "id": "visit",
+      "word": "visit",
+      "type": "verb",
+      "pron": "/ˈvɪzɪt/",
+      "meaning": "thăm, ghé thăm",
+      "example": "I’m going to visit my grandparents.",
+      "emoji": "🏠",
+      "topic": "weekend-plans"
+    },
+    {
+      "id": "friend",
+      "word": "friend",
+      "type": "noun",
+      "pron": "/frend/",
+      "meaning": "bạn bè",
+      "example": "I’m meeting a friend for lunch.",
+      "emoji": "🧑‍🤝‍🧑",
+      "topic": "weekend-plans"
+    },
+    {
+      "id": "movie",
+      "word": "movie",
+      "type": "noun",
+      "pron": "/ˈmuːvi/",
+      "meaning": "phim",
+      "example": "Would you like to watch a movie?",
+      "emoji": "🎬",
+      "topic": "weekend-plans"
+    },
+    {
+      "id": "cinema",
+      "word": "cinema",
+      "type": "noun",
+      "pron": "/ˈsɪnəmə/",
+      "meaning": "rạp chiếu phim",
+      "example": "The cinema is near the station.",
+      "emoji": "🍿",
+      "topic": "weekend-plans"
+    },
+    {
+      "id": "free-time",
+      "word": "free time",
+      "type": "noun",
+      "pron": "/ˌfriː ˈtaɪm/",
+      "meaning": "thời gian rảnh",
+      "example": "I read books in my free time.",
+      "emoji": "📚",
+      "topic": "weekend-plans"
+    },
+    {
+      "id": "picnic",
+      "word": "picnic",
+      "type": "noun",
+      "pron": "/ˈpɪknɪk/",
+      "meaning": "buổi dã ngoại",
+      "example": "We’re having a picnic by the lake.",
+      "emoji": "🧺",
+      "topic": "weekend-plans"
+    },
+    {
+      "id": "relax",
+      "word": "relax",
+      "type": "verb",
+      "pron": "/rɪˈlæks/",
+      "meaning": "thư giãn",
+      "example": "I like to relax at home on Sundays.",
+      "emoji": "🛋️",
+      "topic": "weekend-plans"
+    },
+    {
+      "id": "journey",
+      "word": "journey",
+      "type": "noun",
+      "pron": "/ˈdʒɜːrni/",
+      "meaning": "hành trình",
+      "example": "The journey to Hue took four hours.",
+      "emoji": "🛣️",
+      "topic": "travel-stories"
+    },
+    {
+      "id": "ticket",
+      "word": "ticket",
+      "type": "noun",
+      "pron": "/ˈtɪkɪt/",
+      "meaning": "vé",
+      "example": "I booked my train ticket online.",
+      "emoji": "🎫",
+      "topic": "travel-stories"
+    },
+    {
+      "id": "passport",
+      "word": "passport",
+      "type": "noun",
+      "pron": "/ˈpæspɔːrt/",
+      "meaning": "hộ chiếu",
+      "example": "Keep your passport in a safe place.",
+      "emoji": "🛂",
+      "topic": "travel-stories"
+    },
+    {
+      "id": "suitcase",
+      "word": "suitcase",
+      "type": "noun",
+      "pron": "/ˈsuːtkeɪs/",
+      "meaning": "va li",
+      "example": "My suitcase is too heavy.",
+      "emoji": "🧳",
+      "topic": "travel-stories"
+    },
+    {
+      "id": "luggage",
+      "word": "luggage",
+      "type": "noun",
+      "pron": "/ˈlʌɡɪdʒ/",
+      "meaning": "hành lý",
+      "example": "Please keep your luggage with you.",
+      "emoji": "🧳",
+      "topic": "travel-stories"
+    },
+    {
+      "id": "hotel",
+      "word": "hotel",
+      "type": "noun",
+      "pron": "/həʊˈtel/",
+      "meaning": "khách sạn",
+      "example": "We stayed at a small hotel by the beach.",
+      "emoji": "🏨",
+      "topic": "travel-stories"
+    },
+    {
+      "id": "arrive",
+      "word": "arrive",
+      "type": "verb",
+      "pron": "/əˈraɪv/",
+      "meaning": "đến nơi",
+      "example": "Our plane arrived on time.",
+      "emoji": "🛬",
+      "topic": "travel-stories"
+    },
+    {
+      "id": "depart",
+      "word": "depart",
+      "type": "verb",
+      "pron": "/dɪˈpɑːrt/",
+      "meaning": "khởi hành",
+      "example": "The bus departs at six.",
+      "emoji": "🚌",
+      "topic": "travel-stories"
+    },
+    {
+      "id": "explore",
+      "word": "explore",
+      "type": "verb",
+      "pron": "/ɪkˈsplɔːr/",
+      "meaning": "khám phá",
+      "example": "We explored the old town on foot.",
+      "emoji": "🧭",
+      "topic": "travel-stories"
+    },
+    {
+      "id": "map",
+      "word": "map",
+      "type": "noun",
+      "pron": "/mæp/",
+      "meaning": "bản đồ",
+      "example": "Let’s use a map to find the museum.",
+      "emoji": "🗺️",
+      "topic": "travel-stories"
+    },
+    {
+      "id": "airport",
+      "word": "airport",
+      "type": "noun",
+      "pron": "/ˈeərpɔːrt/",
+      "meaning": "sân bay",
+      "example": "We arrived at the airport early.",
+      "emoji": "🛫",
+      "topic": "travel-stories"
+    },
+    {
+      "id": "souvenir",
+      "word": "souvenir",
+      "type": "noun",
+      "pron": "/ˌsuːvəˈnɪr/",
+      "meaning": "quà lưu niệm",
+      "example": "I bought a souvenir for my sister.",
+      "emoji": "🎁",
+      "topic": "travel-stories"
+    },
+    {
+      "id": "negotiate",
+      "word": "negotiate",
+      "type": "verb",
+      "pron": "/nɪˈɡəʊʃieɪt/",
+      "meaning": "đàm phán, thương lượng",
+      "example": "We need to negotiate a fair deadline with the client.",
+      "emoji": "🤝",
+      "topic": "workplace-communication"
+    },
+    {
+      "id": "deadline",
+      "word": "deadline",
+      "type": "noun",
+      "pron": "/ˈdedlaɪn/",
+      "meaning": "hạn chót",
+      "example": "The team finished the report before the deadline.",
+      "emoji": "⏳",
+      "topic": "workplace-communication"
+    },
+    {
+      "id": "colleague",
+      "word": "colleague",
+      "type": "noun",
+      "pron": "/ˈkɒliːɡ/",
+      "meaning": "đồng nghiệp",
+      "example": "I asked a colleague to review my presentation.",
+      "emoji": "👥",
+      "topic": "workplace-communication"
+    },
+    {
+      "id": "responsibility",
+      "word": "responsibility",
+      "type": "noun",
+      "pron": "/rɪˌspɒnsəˈbɪləti/",
+      "meaning": "trách nhiệm",
+      "example": "Managing the new account is her responsibility.",
+      "emoji": "🧭",
+      "topic": "workplace-communication"
+    },
+    {
+      "id": "feedback",
+      "word": "feedback",
+      "type": "noun",
+      "pron": "/ˈfiːdbæk/",
+      "meaning": "ý kiến phản hồi",
+      "example": "The manager gave us helpful feedback.",
+      "emoji": "💬",
+      "topic": "workplace-communication"
+    },
+    {
+      "id": "promotion",
+      "word": "promotion",
+      "type": "noun",
+      "pron": "/prəˈməʊʃən/",
+      "meaning": "sự thăng chức",
+      "example": "He received a promotion after leading the project.",
+      "emoji": "📈",
+      "topic": "workplace-communication"
+    },
+    {
+      "id": "efficient",
+      "word": "efficient",
+      "type": "adjective",
+      "pron": "/ɪˈfɪʃənt/",
+      "meaning": "hiệu quả, năng suất",
+      "example": "A clear plan helps the team work efficiently.",
+      "emoji": "⚙️",
+      "topic": "workplace-communication"
+    },
+    {
+      "id": "report",
+      "word": "report",
+      "type": "noun / verb",
+      "pron": "/rɪˈpɔːrt/",
+      "meaning": "báo cáo; báo cáo lại",
+      "example": "Please send the report before Friday.",
+      "emoji": "📊",
+      "topic": "workplace-communication"
+    },
+    {
+      "id": "resign",
+      "word": "resign",
+      "type": "verb",
+      "pron": "/rɪˈzaɪn/",
+      "meaning": "từ chức, xin nghỉ việc",
+      "example": "She decided to resign and pursue further study.",
+      "emoji": "🚪",
+      "topic": "workplace-communication"
+    },
+    {
+      "id": "workload",
+      "word": "workload",
+      "type": "noun",
+      "pron": "/ˈwɜːrk.ləʊd/",
+      "meaning": "khối lượng công việc",
+      "example": "We shared the workload across the whole team.",
+      "emoji": "📚",
+      "topic": "workplace-communication"
+    },
+    {
+      "id": "privacy",
+      "word": "privacy",
+      "type": "noun",
+      "pron": "/ˈprɪvəsi/",
+      "meaning": "quyền riêng tư",
+      "example": "Users should be able to control their online privacy.",
+      "emoji": "🔒",
+      "topic": "digital-world"
+    },
+    {
+      "id": "algorithm",
+      "word": "algorithm",
+      "type": "noun",
+      "pron": "/ˈælɡərɪðəm/",
+      "meaning": "thuật toán",
+      "example": "The platform uses an algorithm to recommend videos.",
+      "emoji": "🧮",
+      "topic": "digital-world"
+    },
+    {
+      "id": "misinformation",
+      "word": "misinformation",
+      "type": "noun",
+      "pron": "/ˌmɪsɪnfəˈmeɪʃən/",
+      "meaning": "thông tin sai lệch",
+      "example": "Readers should check a claim before sharing it to limit misinformation.",
+      "emoji": "⚠️",
+      "topic": "digital-world"
+    },
+    {
+      "id": "subscription",
+      "word": "subscription",
+      "type": "noun",
+      "pron": "/səbˈskrɪpʃən/",
+      "meaning": "gói đăng ký",
+      "example": "The monthly subscription includes access to every course.",
+      "emoji": "🧾",
+      "topic": "digital-world"
+    },
+    {
+      "id": "data-breach",
+      "word": "data breach",
+      "type": "noun",
+      "pron": "/ˈdeɪtə briːtʃ/",
+      "meaning": "sự cố rò rỉ dữ liệu",
+      "example": "The company notified customers after the data breach.",
+      "emoji": "🚨",
+      "topic": "digital-world"
+    },
+    {
+      "id": "encryption",
+      "word": "encryption",
+      "type": "noun",
+      "pron": "/ɪnˈkrɪpʃən/",
+      "meaning": "mã hóa dữ liệu",
+      "example": "Encryption helps protect messages from being read by others.",
+      "emoji": "🔐",
+      "topic": "digital-world"
+    },
+    {
+      "id": "platform",
+      "word": "platform",
+      "type": "noun",
+      "pron": "/ˈplætfɔːrm/",
+      "meaning": "nền tảng",
+      "example": "The learning platform works on phones and computers.",
+      "emoji": "🖥️",
+      "topic": "digital-world"
+    },
+    {
+      "id": "digital-footprint",
+      "word": "digital footprint",
+      "type": "noun",
+      "pron": "/ˌdɪdʒɪtəl ˈfʊtprɪnt/",
+      "meaning": "dấu vết số",
+      "example": "Comments and photos can become part of your digital footprint.",
+      "emoji": "👣",
+      "topic": "digital-world"
+    },
+    {
+      "id": "verify",
+      "word": "verify",
+      "type": "verb",
+      "pron": "/ˈverɪfaɪ/",
+      "meaning": "xác minh",
+      "example": "Journalists verify information with more than one source.",
+      "emoji": "🔎",
+      "topic": "digital-world"
+    },
+    {
+      "id": "cyberattack",
+      "word": "cyberattack",
+      "type": "noun",
+      "pron": "/ˈsaɪbərətæk/",
+      "meaning": "cuộc tấn công mạng",
+      "example": "The service was temporarily unavailable after a cyberattack.",
+      "emoji": "🛡️",
+      "topic": "digital-world"
+    },
+    {
+      "id": "biodiversity",
+      "word": "biodiversity",
+      "type": "noun",
+      "pron": "/ˌbaɪəʊdaɪˈvɜːrsəti/",
+      "meaning": "đa dạng sinh học",
+      "example": "Healthy wetlands support biodiversity in the region.",
+      "emoji": "🦋",
+      "topic": "climate-solutions"
+    },
+    {
+      "id": "emissions",
+      "word": "emissions",
+      "type": "noun",
+      "pron": "/ɪˈmɪʃənz/",
+      "meaning": "lượng khí thải",
+      "example": "The city plans to reduce transport emissions by 2030.",
+      "emoji": "🏭",
+      "topic": "climate-solutions"
+    },
+    {
+      "id": "renewable-energy",
+      "word": "renewable energy",
+      "type": "noun",
+      "pron": "/rɪˌnuːəbəl ˈenərdʒi/",
+      "meaning": "năng lượng tái tạo",
+      "example": "The island is investing in renewable energy.",
+      "emoji": "☀️",
+      "topic": "climate-solutions"
+    },
+    {
+      "id": "conservation",
+      "word": "conservation",
+      "type": "noun",
+      "pron": "/ˌkɒnsərˈveɪʃən/",
+      "meaning": "sự bảo tồn",
+      "example": "Conservation projects protect forests and wildlife.",
+      "emoji": "🌳",
+      "topic": "climate-solutions"
+    },
+    {
+      "id": "ecosystem",
+      "word": "ecosystem",
+      "type": "noun",
+      "pron": "/ˈiːkəʊsɪstəm/",
+      "meaning": "hệ sinh thái",
+      "example": "A coral reef is a complex marine ecosystem.",
+      "emoji": "🪸",
+      "topic": "climate-solutions"
+    },
+    {
+      "id": "sustainable",
+      "word": "sustainable",
+      "type": "adjective",
+      "pron": "/səˈsteɪnəbəl/",
+      "meaning": "bền vững",
+      "example": "The project promotes sustainable farming methods.",
+      "emoji": "♻️",
+      "topic": "climate-solutions"
+    },
+    {
+      "id": "mitigate",
+      "word": "mitigate",
+      "type": "verb",
+      "pron": "/ˈmɪtɪɡeɪt/",
+      "meaning": "giảm nhẹ, hạn chế tác động",
+      "example": "Tree cover can help mitigate extreme heat.",
+      "emoji": "🌱",
+      "topic": "climate-solutions"
+    },
+    {
+      "id": "drought",
+      "word": "drought",
+      "type": "noun",
+      "pron": "/draʊt/",
+      "meaning": "hạn hán",
+      "example": "Several years of drought affected local farms.",
+      "emoji": "🏜️",
+      "topic": "climate-solutions"
+    },
+    {
+      "id": "legislation",
+      "word": "legislation",
+      "type": "noun",
+      "pron": "/ˌledʒɪsˈleɪʃən/",
+      "meaning": "luật pháp, đạo luật",
+      "example": "New legislation sets limits on industrial pollution.",
+      "emoji": "⚖️",
+      "topic": "climate-solutions"
+    },
+    {
+      "id": "carbon-footprint",
+      "word": "carbon footprint",
+      "type": "noun",
+      "pron": "/ˌkɑːrbən ˈfʊtprɪnt/",
+      "meaning": "dấu chân carbon",
+      "example": "Taking the train can reduce your carbon footprint.",
+      "emoji": "👣",
+      "topic": "climate-solutions"
+    },
+    {
+      "id": "ambiguous",
+      "word": "ambiguous",
+      "type": "adjective",
+      "pron": "/æmˈbɪɡjuəs/",
+      "meaning": "mơ hồ, có nhiều cách hiểu",
+      "example": "The statement was ambiguous and caused confusion.",
+      "emoji": "❔",
+      "topic": "ideas-and-culture"
+    },
+    {
+      "id": "nuance",
+      "word": "nuance",
+      "type": "noun",
+      "pron": "/ˈnuːɑːns/",
+      "meaning": "sắc thái tinh tế",
+      "example": "A careful translation preserves the nuance of the original.",
+      "emoji": "🎨",
+      "topic": "ideas-and-culture"
+    },
+    {
+      "id": "implication",
+      "word": "implication",
+      "type": "noun",
+      "pron": "/ˌɪmplɪˈkeɪʃən/",
+      "meaning": "hàm ý; hệ quả",
+      "example": "The essay examines the wider implications of the decision.",
+      "emoji": "💡",
+      "topic": "ideas-and-culture"
+    },
+    {
+      "id": "perspective",
+      "word": "perspective",
+      "type": "noun",
+      "pron": "/pərˈspektɪv/",
+      "meaning": "góc nhìn, quan điểm",
+      "example": "Travel gave her a new perspective on home.",
+      "emoji": "🔭",
+      "topic": "ideas-and-culture"
+    },
+    {
+      "id": "articulate",
+      "word": "articulate",
+      "type": "verb / adjective",
+      "pron": "/ɑːrˈtɪkjəleɪt/",
+      "meaning": "diễn đạt rõ ràng; lưu loát",
+      "example": "He can articulate complex ideas with clarity.",
+      "emoji": "🗣️",
+      "topic": "ideas-and-culture"
+    },
+    {
+      "id": "consensus",
+      "word": "consensus",
+      "type": "noun",
+      "pron": "/kənˈsensəs/",
+      "meaning": "sự đồng thuận",
+      "example": "After a long discussion, the group reached a consensus.",
+      "emoji": "🤝",
+      "topic": "ideas-and-culture"
+    },
+    {
+      "id": "inherent",
+      "word": "inherent",
+      "type": "adjective",
+      "pron": "/ɪnˈhɪrənt/",
+      "meaning": "vốn có, cố hữu",
+      "example": "Every translation involves inherent challenges.",
+      "emoji": "🧩",
+      "topic": "ideas-and-culture"
+    },
+    {
+      "id": "controversial",
+      "word": "controversial",
+      "type": "adjective",
+      "pron": "/ˌkɒntrəˈvɜːrʃəl/",
+      "meaning": "gây tranh cãi",
+      "example": "The exhibition explores a controversial period in history.",
+      "emoji": "📰",
+      "topic": "ideas-and-culture"
+    },
+    {
+      "id": "sophisticated",
+      "word": "sophisticated",
+      "type": "adjective",
+      "pron": "/səˈfɪstɪkeɪtɪd/",
+      "meaning": "tinh tế, phức tạp",
+      "example": "The novel uses a sophisticated narrative structure.",
+      "emoji": "📚",
+      "topic": "ideas-and-culture"
+    },
+    {
+      "id": "profound",
+      "word": "profound",
+      "type": "adjective",
+      "pron": "/prəˈfaʊnd/",
+      "meaning": "sâu sắc, sâu rộng",
+      "example": "The discovery had a profound effect on science.",
+      "emoji": "🌌",
+      "topic": "ideas-and-culture"
+    }
+  ],
+  "grammar": [
+    {
+      "id": "present-simple",
+      "title": "Thì hiện tại đơn",
+      "subtitle": "Present simple",
+      "rule": "Dùng để nói về thói quen, sự thật hiển nhiên và lịch trình cố định.",
+      "formula": "S + V(s/es) + ...",
+      "examples": [
+        "I drink coffee every morning.",
+        "She works from Monday to Friday."
+      ],
+      "note": "Với he / she / it, thêm -s hoặc -es vào động từ."
+    },
+    {
+      "id": "present-continuous",
+      "title": "Thì hiện tại tiếp diễn",
+      "subtitle": "Present continuous",
+      "rule": "Dùng cho hành động đang diễn ra ngay lúc nói hoặc một kế hoạch gần trong tương lai.",
+      "formula": "S + am / is / are + V-ing",
+      "examples": [
+        "I am studying English now.",
+        "They are having lunch."
+      ],
+      "note": "Nhớ chia đúng động từ to be theo chủ ngữ."
+    },
+    {
+      "id": "present-perfect",
+      "title": "Thì hiện tại hoàn thành",
+      "subtitle": "Present perfect",
+      "rule": "Dùng cho trải nghiệm hoặc hành động quá khứ còn liên quan đến hiện tại.",
+      "formula": "S + have / has + V3",
+      "examples": [
+        "I have learned 20 new words.",
+        "She has visited Da Nang twice."
+      ],
+      "note": "Thường đi với already, yet, ever, never hoặc since / for."
+    },
+    {
+      "id": "countable",
+      "title": "Danh từ đếm được",
+      "subtitle": "Countable & uncountable nouns",
+      "rule": "Danh từ đếm được có dạng số ít và số nhiều. Danh từ không đếm được không dùng với a/an.",
+      "formula": "a / an + danh từ số ít · some + danh từ số nhiều",
+      "examples": [
+        "Can I have a cup of tea?",
+        "We need some milk."
+      ],
+      "note": "Dùng many với danh từ đếm được và much với danh từ không đếm được."
+    },
+    {
+      "id": "past-simple",
+      "title": "Thì quá khứ đơn",
+      "subtitle": "Past simple",
+      "rule": "Dùng để kể về một hành động đã bắt đầu và kết thúc trong quá khứ.",
+      "formula": "S + V2 / V-ed + ...",
+      "examples": [
+        "We visited London last summer.",
+        "He went home early yesterday."
+      ],
+      "note": "Động từ bất quy tắc có dạng quá khứ riêng; học chúng qua ví dụ."
+    },
+    {
+      "id": "future",
+      "title": "Tương lai với going to",
+      "subtitle": "Be going to",
+      "rule": "Dùng cho dự định đã có từ trước hoặc dự đoán có căn cứ ở hiện tại.",
+      "formula": "S + am / is / are + going to + V",
+      "examples": [
+        "We are going to visit our friends.",
+        "It is going to rain."
+      ],
+      "note": "Chia động từ to be trước going to theo chủ ngữ."
+    },
+    {
+      "id": "to-be",
+      "title": "Động từ to be",
+      "subtitle": "Verb to be",
+      "rule": "Dùng để giới thiệu, mô tả, nói nghề nghiệp, tuổi và trạng thái.",
+      "formula": "I am · He / She / It is · You / We / They are",
+      "examples": [
+        "I am a student.",
+        "They are happy today."
+      ],
+      "note": "Câu phủ định thêm not; câu hỏi đảo to be lên trước chủ ngữ."
+    },
+    {
+      "id": "articles",
+      "title": "Mạo từ a, an, the",
+      "subtitle": "Articles",
+      "rule": "A/an giới thiệu danh từ số ít chưa xác định; the dùng khi người nghe biết ta đang nói đến điều gì.",
+      "formula": "a + âm phụ âm · an + âm nguyên âm · the + xác định",
+      "examples": [
+        "She has a dog. The dog is friendly.",
+        "He ate an apple."
+      ],
+      "note": "Chọn a/an theo âm đầu của từ tiếp theo, không chỉ theo chữ cái."
+    },
+    {
+      "id": "prepositions",
+      "title": "Giới từ chỉ thời gian",
+      "subtitle": "Prepositions of time",
+      "rule": "At thường đi với giờ cụ thể, on với ngày, và in với tháng, năm hoặc khoảng thời gian dài.",
+      "formula": "at + giờ · on + ngày · in + tháng / năm",
+      "examples": [
+        "The class starts at nine.",
+        "My birthday is in May."
+      ],
+      "note": "Ghi nhớ cụm on Monday morning nhưng in the morning."
+    },
+    {
+      "id": "questions",
+      "title": "Cách đặt câu hỏi",
+      "subtitle": "Questions",
+      "rule": "Dùng từ để hỏi ở đầu câu, theo sau là trợ động từ và chủ ngữ.",
+      "formula": "Wh-word + do / does + S + V?",
+      "examples": [
+        "Where do you live?",
+        "What does she do after work?"
+      ],
+      "note": "Sau do / does, động từ chính trở về dạng nguyên thể."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "type": "choice",
+      "skill": "Grammar",
+      "prompt": "She ___ to work at eight every day.",
+      "options": [
+        "go",
+        "goes",
+        "going",
+        "gone"
+      ],
+      "answer": "goes",
+      "tip": "Với she, động từ hiện tại đơn thường thêm -s."
+    },
+    {
+      "id": 2,
+      "type": "type",
+      "skill": "Vocabulary",
+      "prompt": "Điền từ tiếng Anh: thức dậy",
+      "answer": "wake up",
+      "tip": "Đây là một cụm động từ gồm hai từ."
+    },
+    {
+      "id": 3,
+      "type": "choice",
+      "skill": "Listening",
+      "prompt": "Từ nào có nghĩa là ‘lịch trình’?",
+      "options": [
+        "journey",
+        "schedule",
+        "ticket",
+        "breakfast"
+      ],
+      "answer": "schedule",
+      "tip": "Từ này có âm đầu /sk/."
+    },
+    {
+      "id": 4,
+      "type": "choice",
+      "skill": "Grammar",
+      "prompt": "We ___ breakfast together on Sundays.",
+      "options": [
+        "has",
+        "have",
+        "having",
+        "had"
+      ],
+      "answer": "have",
+      "tip": "Chủ ngữ we dùng động từ nguyên thể."
+    },
+    {
+      "id": 5,
+      "type": "type",
+      "skill": "Vocabulary",
+      "prompt": "Điền từ tiếng Anh: đi làm hằng ngày",
+      "answer": "commute",
+      "tip": "Một động từ bắt đầu bằng chữ c."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Fluently",
+    "slug": "Fluently",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/images/fluently-app-icon.png",
+    "scheme": "fluently",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/images/fluently-app-icon.png"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#087CC4",
+        "foregroundImage": "./assets/images/fluently-app-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "server",
+      "favicon": "./assets/images/fluently-favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#087CC4",
+          "image": "./assets/images/fluently-app-foreground.png",
+          "imageWidth": 180
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Cho phép Fluently dùng micro để luyện nói.",
+          "speechRecognitionPermission": "Cho phép Fluently nhận dạng giọng nói để phản hồi bài luyện."
+        }
+      ],
+      ["expo-audio", { "microphonePermission": "Cho phép Fluently dùng micro để luyện nói.", "recordAudioAndroid": false, "enableBackgroundPlayback": false }]
+    ],
+    "experiments": {
+      "reactCompiler": true
+    }
+  }
+}
