@@ -4,9 +4,12 @@ import { useAudioPlayer } from 'expo-audio';
 import { Text, TextInput } from '@/components/app-text';
 import { WritingExercise } from '@/components/writing-exercise';
 import { SpeakingExercise } from '@/components/speaking-exercise';
+import { ConversationExercise } from '@/components/conversation-exercise';
 import { ListeningExercise } from '@/components/listening-exercise';
+import { DictationExercise } from '@/components/dictation-exercise';
 import { SpeechButton } from '@/components/speech-button';
 import { editorialFont, Icon } from '@/components/visual-ui';
+import { palette } from '@/constants/design-system';
 
 function shuffle(items) {
   const result = [...items];
@@ -342,10 +345,8 @@ export function SentenceExercise({ mode, words, onReview, onComplete, onRestart 
     setChecked(true);
     const isCorrect = isRight();
     if (isCorrect) { setCorrect(value => value + 1); }
-    if (mode === 'fill') {
-      animateFeedback(isCorrect);
-      playFeedback(isCorrect);
-    }
+    animateFeedback(isCorrect);
+    playFeedback(isCorrect);
   }
   function next() {
     if (index + 1 === items.length) {
@@ -376,27 +377,34 @@ export function SentenceExercise({ mode, words, onReview, onComplete, onRestart 
           autoCapitalize="none" autoCorrect={false} placeholder="Nhập từ tiếng Anh"
           onSubmitEditing={() => { if (!checked && answer.trim()) { check(); } }} />
       </Animated.View> : <>
-      <View style={styles.answerArea}>{picked.length ? picked.map(id => {
+      <Animated.View style={[styles.answerArea, checked && (isRight() ? styles.matchRight : styles.matchWrong), {
+        transform: checked && isRight()
+          ? [{ scale: feedbackMotion.interpolate({ inputRange: [0, 1], outputRange: [1, 1.025] }) }]
+          : [{ translateX: feedbackMotion }],
+      }]}>{picked.length ? picked.map(id => {
         const token = tokens[index].find(item => item.id === id);
         return <Pressable key={id} disabled={checked} onPress={() => setPicked(values => values.filter(value => value !== id))}
-          style={[styles.token, styles.selected]}><Text style={styles.choiceText}>{token?.label} ×</Text></Pressable>;
-      }) : <Text style={styles.caption}>Chạm vào từ bên dưới để xếp câu.</Text>}</View>
+          style={[styles.token, styles.selected, checked && (isRight() ? styles.matchRight : styles.matchWrong)]}><Text style={styles.choiceText}>{token?.label} ×</Text></Pressable>;
+      }) : <Text style={styles.caption}>Chạm vào từ bên dưới để xếp câu.</Text>}</Animated.View>
       <View style={styles.tokens}>{tokens[index].filter(token => !picked.includes(token.id)).map(token =>
         <Pressable key={token.id} disabled={checked} onPress={() => setPicked(values => [...values, token.id])} style={styles.token}>
           <Text style={styles.choiceText}>{token.label}</Text>
         </Pressable>)}</View>
     </>}
-    {mode === 'fill' ? <Pressable accessibilityRole="switch" accessibilityLabel="Âm báo đúng sai"
+    <Pressable accessibilityRole="switch" accessibilityLabel="Âm báo đúng sai"
       accessibilityState={{ checked: soundEnabled }} onPress={() => setSoundEnabled(value => !value)} style={styles.matchSound}>
       <Icon name="volume" size={18} color={soundEnabled ? '#087CC4' : '#64748B'} />
       <Text style={styles.matchSoundText}>{soundEnabled ? 'Âm báo bật' : 'Âm báo tắt'}</Text>
-    </Pressable> : null}
+    </Pressable>
     {checked ? <>
       {mode === 'fill' ? <View accessibilityRole="alert" style={[styles.matchMessage, isRight() ? styles.matchRight : styles.matchWrong]}>
         <Text style={isRight() ? styles.matchRightText : styles.matchWrongText}>{isRight() ? '✓ Chính xác!' : '× Chưa đúng'}</Text>
         <Text style={styles.body}>{'Đáp án: ' + item.word}</Text>
         <Text style={styles.caption}>{item.example_en}</Text>
-      </View> : <Text style={styles.body}>{isRight() ? 'Chính xác!' : 'Đáp án: ' + item.example_en}</Text>}
+      </View> : <View accessibilityRole="alert" style={[styles.matchMessage, isRight() ? styles.matchRight : styles.matchWrong]}>
+        <Text style={isRight() ? styles.matchRightText : styles.matchWrongText}>{isRight() ? '✓ Chính xác!' : '× Chưa đúng'}</Text>
+        {!isRight() ? <Text style={styles.body}>{'Đáp án: ' + item.example_en}</Text> : null}
+      </View>}
       <Button onPress={next}>Tiếp tục</Button>
     </> : <Button disabled={mode === 'fill' ? !answer.trim() : picked.length !== tokens[index].length} onPress={check}>Kiểm tra</Button>}
   </Panel>;
@@ -407,25 +415,112 @@ export function ReviewExercise({ words, schedule, onRate, onComplete, onRestart 
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [rating, setRating] = useState(null);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const correctPlayer = useAudioPlayer(require('../../assets/sounds/correct.wav'));
+  const incorrectPlayer = useAudioPlayer(require('../../assets/sounds/incorrect.wav'));
+  const motion = useRef(new Animated.Value(0)).current;
+  const revealMotion = useRef(new Animated.Value(0)).current;
+  const reduceMotion = useRef(false);
+  const timer = useRef(null);
   const card = cards[index];
+  useEffect(() => {
+    let mounted = true;
+    AccessibilityInfo.isReduceMotionEnabled().then(enabled => {
+      if (mounted) { reduceMotion.current = enabled; }
+    }).catch(() => {});
+    const subscription = AccessibilityInfo.addEventListener('reduceMotionChanged', enabled => { reduceMotion.current = enabled; });
+    return () => {
+      mounted = false;
+      subscription?.remove?.();
+      clearTimeout(timer.current);
+      motion.stopAnimation();
+      revealMotion.stopAnimation();
+    };
+  }, [motion, revealMotion]);
+  function reveal() {
+    flip(!revealed);
+  }
+  function flip(next) {
+    if (rating !== null) { return; }
+    setRevealed(next);
+    revealMotion.stopAnimation();
+    if (reduceMotion.current) { revealMotion.setValue(next ? 1 : 0); return; }
+    Animated.timing(revealMotion, {
+      toValue: next ? 1 : 0, duration: 440, easing: Easing.inOut(Easing.cubic), useNativeDriver: Platform.OS !== 'web',
+    }).start();
+  }
+  const frontRotation = revealMotion.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] });
+  const backRotation = revealMotion.interpolate({ inputRange: [0, 1], outputRange: ['180deg', '360deg'] });
+  async function playRating(remembered) {
+    if (!soundEnabled) { return; }
+    try {
+      const player = remembered ? correctPlayer : incorrectPlayer;
+      player.volume = 0.5;
+      await player.seekTo(0);
+      player.play();
+    } catch {}
+  }
   function rate(remembered) {
+    if (timer.current !== null) { return; }
+    setRating(remembered);
     onRate(card.id, remembered);
-    setRevealed(false);
-    if (index + 1 === cards.length) { setFinished(true); onComplete('Ôn theo lịch', cards.length + ' từ'); }
-    else { setIndex(value => value + 1); }
+    playRating(remembered);
+    motion.setValue(0);
+    if (!reduceMotion.current) {
+      Animated.sequence((remembered ? [1, 0] : [7, -6, 4, -3, 0]).map(toValue => Animated.timing(motion, {
+        toValue, duration: remembered ? 180 : 55, easing: Easing.inOut(Easing.quad), useNativeDriver: Platform.OS !== 'web',
+      }))).start();
+    }
+    timer.current = setTimeout(() => {
+      timer.current = null;
+      motion.stopAnimation();
+      motion.setValue(0);
+      revealMotion.stopAnimation();
+      revealMotion.setValue(0);
+      setRating(null);
+      setRevealed(false);
+      if (index + 1 === cards.length) { setFinished(true); onComplete('Ôn theo lịch', cards.length + ' từ'); }
+      else { setIndex(value => value + 1); }
+    }, 750);
   }
   if (!card) { return <Panel><Text style={styles.heading}>Chưa có thẻ cần ôn</Text><Text style={styles.body}>Hãy quay lại khi đến lịch ôn tiếp theo.</Text></Panel>; }
   if (finished) { return <Result title="Đã ôn xong" score={cards.length + ' từ'} onRestart={onRestart} />; }
   return <Panel>
     <Progress current={index + 1} total={cards.length} />
-    <Text style={styles.heading}>{card.word}</Text>
+    <Pressable accessibilityRole="button" disabled={rating !== null}
+      accessibilityLabel={revealed ? 'Nghĩa ' + card.meaning_vi + '. Lật về tiếng Anh' : card.word + '. Lật xem nghĩa'}
+      onPress={reveal} style={styles.flashcard}>
+      <Animated.View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+        style={[styles.cardFace, styles.cardFront, { transform: [{ perspective: 900 }, { rotateY: frontRotation }] }]}>
+        <Text style={styles.cardSide}>TIẾNG ANH</Text>
+        <Text style={styles.flashWord}>{card.word}</Text>
+        {card.phonetic ? <Text style={styles.caption}>{card.phonetic}</Text> : null}
+        <Text style={styles.flipHint}>↻ Chạm để lật thẻ</Text>
+      </Animated.View>
+      <Animated.View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+        style={[styles.cardFace, styles.cardBack, { transform: [{ perspective: 900 }, { rotateY: backRotation }] }]}>
+        <Text style={styles.backSide}>NGHĨA TIẾNG VIỆT</Text>
+        <Text style={styles.flashWord}>{card.meaning_vi}</Text>
+        <Text style={styles.flipHint}>↻ Chạm để lật lại</Text>
+      </Animated.View>
+    </Pressable>
     <SpeechButton text={card.word} />
-    {card.phonetic ? <Text style={styles.caption}>{card.phonetic}</Text> : null}
-    {revealed ? <>
-      <Text style={styles.body}>{card.meaning_vi}</Text>
+    {revealed ? <View style={{ gap: 13 }}>
       {card.example_en ? <View style={{ gap: 6 }}><Text style={styles.caption}>{card.example_en}</Text><SpeechButton text={card.example_en} label="Nghe ví dụ" /></View> : null}
-      <View style={styles.tokens}><Button secondary onPress={() => rate(false)}>Chưa nhớ</Button><Button onPress={() => rate(true)}>Đã nhớ</Button></View>
-    </> : <Button onPress={() => setRevealed(true)}>Lật thẻ</Button>}
+      {rating !== null ? <Animated.View accessibilityRole="alert" style={[styles.matchMessage, rating ? styles.matchRight : styles.matchWrong, {
+        transform: rating ? [{ scale: motion.interpolate({ inputRange: [0, 1], outputRange: [1, 1.025] }) }] : [{ translateX: motion }],
+      }]}><Text style={rating ? styles.matchRightText : styles.matchWrongText}>{rating ? '✓ Đã nhớ! Đã cập nhật lịch ôn.' : '↻ Chưa nhớ. Sẽ ôn lại sau 10 phút.'}</Text></Animated.View> : null}
+      <View style={styles.tokens}>
+        <Button secondary disabled={rating !== null} onPress={() => rate(false)}>Chưa nhớ</Button>
+        <Button disabled={rating !== null} onPress={() => rate(true)}>Đã nhớ</Button>
+      </View>
+    </View> : <Button onPress={reveal}>Lật thẻ</Button>}
+    <Pressable accessibilityRole="switch" accessibilityLabel="Âm báo ôn tập" accessibilityState={{ checked: soundEnabled }}
+      onPress={() => setSoundEnabled(value => !value)} style={styles.matchSound}>
+      <Icon name="volume" size={18} color={soundEnabled ? '#087CC4' : '#64748B'} />
+      <Text style={styles.matchSoundText}>{soundEnabled ? 'Âm báo bật' : 'Âm báo tắt'}</Text>
+    </Pressable>
   </Panel>;
 }
 
@@ -474,9 +569,27 @@ export function ExamExercise({ words, onReview, onComplete, onRestart }) {
   </Panel>;
 }
 
-export function StudyOverview({ mode, words, schedule, sessions, goal, reviewed, onOpen }) {
+export function StudyOverview({ mode, words, schedule, sessions, goal, reviewed, onOpen, onGoalChange }) {
   const now = new Date();
   const due = dueWords(words, schedule).length;
+  const todaySessions = sessions.filter(session => new Date(session.completedAt).toDateString() === now.toDateString());
+  const todaySeconds = todaySessions.reduce((total, session) => total + (session.durationSeconds || 0), 0);
+  const todayMinutes = Math.floor(todaySeconds / 60);
+  const activeDays = new Set(sessions.map(session => new Date(session.completedAt).toDateString()));
+  const cursor = new Date(now);
+  if (!activeDays.has(cursor.toDateString())) { cursor.setDate(cursor.getDate() - 1); }
+  let streak = 0;
+  while (activeDays.has(cursor.toDateString())) { streak++; cursor.setDate(cursor.getDate() - 1); }
+  let bestStreak = 0;
+  for (const day of activeDays) {
+    const previous = new Date(day);
+    previous.setDate(previous.getDate() - 1);
+    if (activeDays.has(previous.toDateString())) { continue; }
+    const next = new Date(day);
+    let length = 0;
+    while (activeDays.has(next.toDateString())) { length++; next.setDate(next.getDate() + 1); }
+    bestStreak = Math.max(bestStreak, length);
+  }
   const week = Array.from({ length: 7 }, (_, index) => {
     const day = new Date(now);
     day.setDate(now.getDate() - 6 + index);
@@ -484,37 +597,55 @@ export function StudyOverview({ mode, words, schedule, sessions, goal, reviewed,
     return { key: day.toISOString(), label: day.toLocaleDateString('vi-VN', { weekday: 'short' }), count };
   });
   const achievements = [
-    { title: 'Bước đầu', description: 'Hoàn thành phiên luyện đầu tiên', earned: sessions.length >= 1 },
-    { title: 'Người ôn từ', description: 'Ôn ít nhất 20 từ', earned: reviewed.length >= 20 },
-    { title: 'Chăm chỉ', description: 'Hoàn thành 10 phiên luyện', earned: sessions.length >= 10 },
-    { title: 'Kiên trì', description: 'Hoàn thành 30 phiên luyện', earned: sessions.length >= 30 },
+    { title: 'Bước đầu', description: 'Hoàn thành phiên luyện đầu tiên', value: sessions.length, target: 1, icon: 'spark' },
+    { title: 'Người ôn từ', description: 'Ôn ít nhất 20 từ', value: reviewed.length, target: 20, icon: 'book' },
+    { title: 'Chăm chỉ', description: 'Hoàn thành 10 phiên luyện', value: sessions.length, target: 10, icon: 'target' },
+    { title: 'Kiên trì', description: 'Hoàn thành 30 phiên luyện', value: sessions.length, target: 30, icon: 'flame' },
+    { title: 'Ba ngày liền', description: 'Học 3 ngày liên tiếp', value: bestStreak, target: 3, icon: 'flame' },
+    { title: 'Một tuần đều đặn', description: 'Học 7 ngày liên tiếp', value: bestStreak, target: 7, icon: 'spark' },
   ];
+  const earnedCount = achievements.filter(item => item.value >= item.target).length;
   if (mode === 'badges') { return <Panel><Text style={styles.heading}>Bộ sưu tập huy hiệu</Text>
-    <Text style={styles.caption}>Hoàn thành các mốc học tập để mở khóa huy hiệu.</Text>
+    <Text style={styles.caption}>Đã mở khóa {earnedCount} / {achievements.length} huy hiệu</Text>
+    <View style={styles.track}><View style={[styles.fill, { width: (earnedCount / achievements.length * 100) + '%' }]} /></View>
     <View style={styles.badgeGrid}>{achievements.map((item, index) => <View key={item.title}
-      style={[styles.badgeCard, item.earned && styles.badgeEarned]}>
-      <View style={[styles.badgeIcon, { backgroundColor: ['#DCEEFF', '#F0E9FF', '#FFF0DC', '#E1F6E9'][index] }]}>
-        <Icon name={['spark', 'book', 'target', 'flame'][index]} size={26}
-          color={['#087CC4', '#6841B8', '#9A5700', '#187847'][index]} />
+      style={[styles.badgeCard, item.value >= item.target && styles.badgeEarned]}>
+      <View style={[styles.badgeIcon, { backgroundColor: ['#DCEEFF', '#F0E9FF', '#FFF0DC', '#E1F6E9'][index % 4] }]}>
+        <Icon name={item.icon} size={26} color={item.value >= item.target ? '#187847' : '#6841B8'} />
       </View>
       <Text style={styles.badgeTitle}>{item.title}</Text>
       <Text style={styles.caption}>{item.description}</Text>
-      <Text style={[styles.badgeStatus, item.earned && styles.badgeStatusEarned]}>{item.earned ? '✓ Đã đạt' : 'Chưa mở khóa'}</Text>
+      <View style={styles.track}><View style={[styles.fill, { width: Math.min(100, item.value / item.target * 100) + '%', backgroundColor: '#22A650' }]} /></View>
+      <Text style={[styles.badgeStatus, item.value >= item.target && styles.badgeStatusEarned]}>{item.value >= item.target ? '✓ Đã đạt' : Math.min(item.value, item.target) + ' / ' + item.target}</Text>
     </View>)}</View>
   </Panel>; }
   return <Panel>
     <Text style={styles.heading}>Kế hoạch học tập</Text>
     <Text style={styles.body}>Mục tiêu mỗi ngày: {goal} phút</Text>
+    <View style={styles.tokens}>
+      <Button secondary disabled={goal <= 5} onPress={() => onGoalChange?.(Math.max(5, goal - 5))}>− 5 phút</Button>
+      <Button secondary disabled={goal >= 120} onPress={() => onGoalChange?.(Math.min(120, goal + 5))}>+ 5 phút</Button>
+    </View>
+    <View style={[styles.matchMessage, styles.matchRight]}>
+      <Text style={styles.matchRightText}>Hôm nay · {todayMinutes} / {goal} phút</Text>
+      <View style={styles.track}><View style={[styles.fill, { width: Math.min(100, todaySeconds / (goal * 60) * 100) + '%', backgroundColor: '#22A650' }]} /></View>
+      <Text style={styles.caption}>{todaySessions.length} phiên hoàn thành · {streak} ngày liên tiếp</Text>
+      <Text style={styles.caption}>Thời gian tính từ lúc mở bài đến khi hoàn thành phiên mới.</Text>
+    </View>
     <Text style={styles.caption}>7 ngày gần nhất · số phiên đã hoàn thành</Text>
     <View style={styles.week}>{week.map(day => <View key={day.key} style={styles.day}>
       <View style={[styles.dayCount, day.count > 0 && styles.selected]}><Text style={styles.choiceText}>{day.count}</Text></View>
       <Text style={styles.dayLabel}>{day.label}</Text>
     </View>)}</View>
-    <View style={styles.entry}><Text style={styles.body}>{due} từ đang chờ ôn</Text>
-      <Text style={styles.caption}>Ôn các thẻ đến hạn, sau đó thử một bài kiểm tra ngắn.</Text>
+    <View style={styles.entry}><Text style={styles.badgeTitle}>Việc học hôm nay</Text>
+      <Text style={styles.body}>{due ? '○' : '✓'} Ôn từ đến hạn · {due} từ</Text>
+      {due > 0 ? <Button onPress={() => onOpen('review')}>Ôn theo lịch</Button> : null}
+      <Text style={styles.body}>{todaySessions.length ? '✓' : '○'} Hoàn thành một phiên luyện</Text>
+      {!todaySessions.length ? <Button secondary onPress={() => onOpen('sentence')}>Luyện xếp câu</Button> : null}
+      <Text style={styles.body}>{todaySessions.some(session => session.label === 'Kiểm tra' || session.label === 'Trắc nghiệm') ? '✓' : '○'} Làm bài kiểm tra</Text>
     </View>
-    <Button onPress={() => onOpen('review')}>Ôn theo lịch</Button>
     <Button secondary onPress={() => onOpen('exam')}>Làm bài kiểm tra</Button>
+    <Button secondary onPress={() => onOpen('badges')}>Xem thành tích</Button>
   </Panel>;
 }
 
@@ -541,39 +672,39 @@ export function NotebookForm({ onAdd, onClose }) {
 
 const styles = StyleSheet.create({
   badgeGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10 },
-  badgeCard: { width: '48%', borderWidth: 1, borderColor: '#E4EBF3', borderRadius: 17, backgroundColor: '#F7F9FC', padding: 14, gap: 6 },
-  badgeEarned: { backgroundColor: '#F0FAF4', borderColor: '#B9E6CA' },
+  badgeCard: { width: '48%', borderWidth: 1, borderColor: palette.line, borderRadius: 15, backgroundColor: palette.surface, padding: 14, gap: 6 },
+  badgeEarned: { backgroundColor: palette.greenSoft, borderColor: '#B9E6CA' },
   badgeIcon: { width: 43, height: 43, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
-  badgeTitle: { color: '#17324D', fontSize: 17, fontWeight: '800' },
-  badgeStatus: { color: '#64748B', fontSize: 12, fontWeight: '700' },
-  badgeStatusEarned: { color: '#187847' },
-  flashcard: { height: 230, borderRadius: 22, backgroundColor: '#EAF4FF', elevation: 3, shadowColor: '#17324D', shadowOpacity: 0.12, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
+  badgeTitle: { color: palette.ink, fontSize: 14, fontWeight: '800' },
+  badgeStatus: { color: palette.muted, fontSize: 10, fontWeight: '700' },
+  badgeStatusEarned: { color: palette.green },
+  flashcard: { height: 230, borderRadius: 19, backgroundColor: palette.brandSoft, shadowColor: '#17324D', shadowOpacity: 0.08, shadowRadius: 15, shadowOffset: { width: 0, height: 6 } },
   cardFace: { ...StyleSheet.absoluteFillObject, borderRadius: 22, padding: 20, alignItems: 'center', justifyContent: 'center', gap: 8, backfaceVisibility: 'hidden', borderWidth: 1 },
-  cardFront: { backgroundColor: '#EAF4FF', borderColor: '#BCDFF9' },
-  cardBack: { backgroundColor: '#E7F7EF', borderColor: '#B7E6CF' },
+  cardFront: { backgroundColor: palette.brandSoft, borderColor: '#D1E6EF' },
+  cardBack: { backgroundColor: palette.tealSoft, borderColor: '#C7E8DA' },
   backSide: { color: '#187847', fontSize: 12, fontWeight: '700', letterSpacing: 1 },
   flipHint: { color: '#52687D', fontSize: 13, marginTop: 8 },
-  cardSide: { color: '#087CC4', fontSize: 12, fontWeight: '700', letterSpacing: 1 },
-  flashWord: { color: '#17324D', fontSize: 30, fontWeight: '800', textAlign: 'center' },
-  panel: { width: '100%', maxWidth: 850, alignSelf: 'center', backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E4EBF3', borderRadius: 20, padding: 20, gap: 13 },
-  heading: { fontFamily: editorialFont, color: '#1B2434', fontSize: 25, fontWeight: '500' },
-  score: { color: '#0E86CF', fontSize: 30, fontWeight: '800' },
-  body: { color: '#1B2434', fontSize: 16, lineHeight: 24 },
-  prompt: { color: '#1B2434', fontSize: 21, lineHeight: 29 },
-  caption: { color: '#6B7788', fontSize: 14, lineHeight: 21 },
-  button: { backgroundColor: '#0E86CF', borderRadius: 9, paddingHorizontal: 16, paddingVertical: 12, alignSelf: 'flex-start' },
-  secondary: { backgroundColor: '#DCEEFF' },
-  buttonText: { color: '#FFFFFF', fontWeight: '700' },
-  secondaryText: { color: '#0E86CF' },
+  cardSide: { color: palette.brandStrong, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
+  flashWord: { color: palette.ink, fontSize: 28, fontWeight: '800', textAlign: 'center' },
+  panel: { width: '100%', maxWidth: 850, alignSelf: 'center', backgroundColor: palette.surface, borderWidth: 1, borderColor: palette.line, borderRadius: 18, padding: 20, gap: 13 },
+  heading: { fontFamily: editorialFont, color: palette.ink, fontSize: 22, fontWeight: '800' },
+  score: { color: palette.brand, fontSize: 28, fontWeight: '800' },
+  body: { color: palette.text, fontSize: 14, lineHeight: 21 },
+  prompt: { color: palette.ink, fontSize: 19, lineHeight: 27 },
+  caption: { color: palette.muted, fontSize: 11, lineHeight: 17 },
+  button: { backgroundColor: palette.brand, borderRadius: 10, paddingHorizontal: 15, paddingVertical: 11, alignSelf: 'flex-start' },
+  secondary: { backgroundColor: palette.brandSoft },
+  buttonText: { color: '#FFFFFF', fontWeight: '800', fontSize: 11 },
+  secondaryText: { color: palette.brandStrong },
   disabled: { opacity: 0.45 },
   pressed: { opacity: 0.75 },
   progressBlock: { gap: 7 },
-  track: { height: 6, borderRadius: 4, backgroundColor: '#DCEEFF', overflow: 'hidden' },
-  fill: { height: '100%', backgroundColor: '#0E86CF' },
+  track: { height: 6, borderRadius: 4, backgroundColor: '#EAF0F4', overflow: 'hidden' },
+  fill: { height: '100%', backgroundColor: palette.teal },
   matchHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
   matchSound: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#EAF4FF', padding: 8, borderRadius: 12 },
   matchSoundText: { color: '#42627F', fontWeight: '700', fontSize: 12 },
-  matchTile: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48, padding: 12, borderWidth: 1, borderColor: '#DCE7F1', borderRadius: 14, backgroundColor: '#F7FAFD' },
+  matchTile: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48, padding: 12, borderWidth: 1, borderColor: palette.line, borderRadius: 12, backgroundColor: '#FAFCFD' },
   matchLabel: { flex: 1 },
   matchSelected: { backgroundColor: '#E2F1FF', borderColor: '#159BE5' },
   matchRight: { backgroundColor: '#E9F8EF', borderColor: '#78C99A' },
@@ -583,32 +714,34 @@ const styles = StyleSheet.create({
   matchMessage: { padding: 10, borderRadius: 12, backgroundColor: '#F7FAFD' },
   matchStatus: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 },
   matchStatusText: { color: '#42627F', fontSize: 13, fontWeight: '700' },
-  matchBoard: { backgroundColor: '#F1F6FB', borderRadius: 18, padding: 12, borderWidth: 1, borderColor: '#E0EAF4' },
+  matchBoard: { backgroundColor: palette.surfaceSoft, borderRadius: 15, padding: 12, borderWidth: 1, borderColor: palette.line },
   matchColumnLabel: { color: '#526B82', fontSize: 11, fontWeight: '800', letterSpacing: 0.8, paddingVertical: 4 },
   matchGrid: { flexDirection: 'row', gap: 10 },
   column: { flex: 1, gap: 8 },
-  choice: { borderWidth: 1, borderColor: '#E4EBF3', borderRadius: 14, padding: 13, minHeight: 48, justifyContent: 'center' },
-  choiceText: { color: '#1B2434', fontSize: 15, fontWeight: '600' },
-  selected: { backgroundColor: '#DCEEFF', borderColor: '#0E86CF' },
+  choice: { borderWidth: 1, borderColor: palette.line, borderRadius: 12, padding: 12, minHeight: 48, justifyContent: 'center', backgroundColor: palette.surface },
+  choiceText: { color: palette.text, fontSize: 13, fontWeight: '600' },
+  selected: { backgroundColor: palette.brandSoft, borderColor: palette.brand },
   matched: { backgroundColor: '#E1F6E9', borderColor: '#22A650', opacity: 0.8 },
   incorrect: { backgroundColor: '#FEE9EA', borderColor: '#EF4444' },
-  input: { borderWidth: 1, borderColor: '#E4EBF3', borderRadius: 9, padding: 13, fontSize: 16, color: '#1B2434' },
+  input: { borderWidth: 1, borderColor: palette.line, borderRadius: 10, padding: 13, fontSize: 14, color: palette.ink, backgroundColor: '#FAFCFD' },
   tokens: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   token: { borderWidth: 1, borderColor: '#E4EBF3', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 9 },
-  answerArea: { minHeight: 58, borderWidth: 1, borderColor: '#E4EBF3', borderRadius: 9, padding: 9, flexDirection: 'row', flexWrap: 'wrap', gap: 7, alignItems: 'center' },
+  answerArea: { minHeight: 58, borderWidth: 1, borderColor: palette.line, borderRadius: 10, padding: 9, flexDirection: 'row', flexWrap: 'wrap', gap: 7, alignItems: 'center', backgroundColor: '#FAFCFD' },
   entry: { borderTopWidth: 1, borderColor: '#E4EBF3', paddingTop: 10, gap: 4 },
   week: { flexDirection: 'row', gap: 5 },
   day: { flex: 1, alignItems: 'center', gap: 4 },
   dayCount: { width: '100%', minHeight: 36, borderRadius: 7, borderWidth: 1, borderColor: '#E4EBF3', alignItems: 'center', justifyContent: 'center' },
-  dayLabel: { color: '#6B7788', fontSize: 10 },
+  dayLabel: { color: palette.muted, fontSize: 10 },
 });
 
 export function StudyMode(props) {
   const { mode } = props;
   if (mode === 'writing') { return <WritingExercise {...props} />; }
   if (mode === 'cards') { return <FlashcardExercise {...props} />; }
-  if (mode === 'speaking') { return <SpeakingExercise {...props} />; }
+  if (mode === 'speaking') { return <ConversationExercise {...props} />; }
+  if (mode === 'shadowing') { return <SpeakingExercise {...props} mode="shadowing" />; }
   if (mode === 'listening') { return <ListeningExercise {...props} />; }
+  if (mode === 'dictation') { return <DictationExercise {...props} />; }
   if (mode === 'matching') { return <MatchingExercise {...props} />; }
   if (mode === 'fill' || mode === 'sentence') { return <SentenceExercise {...props} />; }
   if (mode === 'review') { return <ReviewExercise {...props} />; }
@@ -616,4 +749,4 @@ export function StudyMode(props) {
   return <StudyOverview {...props} />;
 }
 
-export const studyModes = ['writing', 'cards', 'speaking', 'listening', 'matching', 'fill', 'sentence', 'exam', 'review', 'plan', 'badges'];
+export const studyModes = ['writing', 'cards', 'speaking', 'shadowing', 'listening', 'dictation', 'matching', 'fill', 'sentence', 'exam', 'review', 'plan', 'badges'];

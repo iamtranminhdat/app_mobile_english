@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/app-text';
 import { Icon } from '@/components/visual-ui';
+import { palette } from '@/constants/design-system';
 
 export function QuizPanel({ question, index, total, selected, onChoose, onNext }) {
   const { width } = useWindowDimensions();
@@ -58,25 +59,25 @@ export function QuizResult({ score, total, onRestart }) {
 }
 
 const styles = StyleSheet.create({
-  panel: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#DCE7F1', borderRadius: 24, padding: 22, gap: 16,
-    elevation: 2, shadowColor: '#17324D', shadowOpacity: 0.07, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
+  panel: { backgroundColor: palette.surface, borderWidth: 1, borderColor: palette.line, borderRadius: 19, padding: 22, gap: 16,
+    shadowColor: '#17324D', shadowOpacity: 0.05, shadowRadius: 14, shadowOffset: { width: 0, height: 5 } },
   progressHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  stepBadge: { backgroundColor: '#E6F3FF', borderRadius: 20, paddingHorizontal: 12, paddingVertical: 6 },
-  stepText: { color: '#087CC4', fontSize: 12, fontWeight: '800', letterSpacing: 0.6 },
-  percent: { color: '#52687D', fontSize: 13, fontWeight: '700' },
-  track: { height: 7, backgroundColor: '#E4EFF8', borderRadius: 4, overflow: 'hidden', marginTop: -7 },
-  fill: { height: '100%', backgroundColor: '#159BE5', borderRadius: 4 },
+  stepBadge: { backgroundColor: palette.brandSoft, borderRadius: 20, paddingHorizontal: 11, paddingVertical: 6 },
+  stepText: { color: palette.brandStrong, fontSize: 10, fontWeight: '800', letterSpacing: 0.6 },
+  percent: { color: palette.muted, fontSize: 11, fontWeight: '700' },
+  track: { height: 7, backgroundColor: '#EAF0F4', borderRadius: 4, overflow: 'hidden', marginTop: -7 },
+  fill: { height: '100%', backgroundColor: palette.teal, borderRadius: 4 },
   question: { gap: 5, paddingVertical: 4 },
-  kicker: { color: '#64748B', fontSize: 11, fontWeight: '700', letterSpacing: 1 },
-  title: { color: '#17324D', fontSize: 25, lineHeight: 34, fontWeight: '800' },
+  kicker: { color: palette.muted, fontSize: 9, fontWeight: '800', letterSpacing: 1.1 },
+  title: { color: palette.ink, fontSize: 24, lineHeight: 32, fontWeight: '800' },
   options: { gap: 10 },
   optionsWide: { flexDirection: 'row', flexWrap: 'wrap' },
   option: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, minHeight: 62,
-    backgroundColor: '#F7FAFD', borderWidth: 1, borderColor: '#DCE7F1', borderRadius: 16 },
+    backgroundColor: '#FAFCFD', borderWidth: 1, borderColor: palette.line, borderRadius: 13 },
   optionWide: { width: '49%' },
-  letter: { width: 34, height: 34, borderRadius: 11, backgroundColor: '#E4EFF9', alignItems: 'center', justifyContent: 'center' },
-  letterText: { color: '#42627F', fontSize: 15, fontWeight: '800' },
-  optionText: { flex: 1, color: '#243C54', fontSize: 16, fontWeight: '600' },
+  letter: { width: 32, height: 32, borderRadius: 10, backgroundColor: palette.brandSoft, alignItems: 'center', justifyContent: 'center' },
+  letterText: { color: palette.brandStrong, fontSize: 13, fontWeight: '800' },
+  optionText: { flex: 1, color: palette.text, fontSize: 14, fontWeight: '600' },
   right: { backgroundColor: '#E9F8EF', borderColor: '#78C99A' },
   wrong: { backgroundColor: '#FFF0EF', borderColor: '#F0A19A' },
   rightLetter: { backgroundColor: '#16804B' },
@@ -90,9 +91,9 @@ const styles = StyleSheet.create({
   feedbackWrong: { backgroundColor: '#FFF0EF' },
   feedbackTitle: { fontSize: 16, fontWeight: '800' },
   explanation: { color: '#334A60', fontSize: 15, lineHeight: 22 },
-  next: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 17, paddingVertical: 12, backgroundColor: '#087CC4', borderRadius: 13 },
-  nextText: { color: '#FFFFFF', fontWeight: '800', fontSize: 15 },
-  hint: { color: '#64748B', fontSize: 14 },
+  next: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 12, backgroundColor: palette.brand, borderRadius: 11 },
+  nextText: { color: '#FFFFFF', fontWeight: '800', fontSize: 12 },
+  hint: { color: palette.muted, fontSize: 11 },
   resultIcon: { width: 58, height: 58, borderRadius: 20, backgroundColor: '#F0E9FF', alignItems: 'center', justifyContent: 'center' },
   resultScore: { color: '#087CC4', fontSize: 36, fontWeight: '800' },
   pressed: { opacity: 0.75 },

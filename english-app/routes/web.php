@@ -14,6 +14,7 @@ Route::get('/learn/lessons/{lesson}', fn (int $lesson): \Illuminate\Contracts\Vi
 Route::view('/learn/vocabularies', 'vocabularies.study')->name('learn.vocabularies');
 
 Route::prefix('admin')->name('admin.')->group(function () {
+    Route::redirect('/', '/admin/login')->name('home');
     Route::view('/login', 'admin.auth.login')->name('login');
     Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
     Route::view('/lessons', 'admin.lessons.index')->name('lessons.index');
