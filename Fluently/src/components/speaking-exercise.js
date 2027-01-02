@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import * as Speech from 'expo-speech';
 import { Text } from '@/components/app-text';
 import { SpeechButton } from '@/components/speech-button';
+import { palette } from '@/constants/design-system';
 
 function tokens(text) {
   return (text || '').toLowerCase().replace(/[^a-z0-9' ]/g, ' ').split(' ').filter(Boolean);
@@ -21,7 +22,7 @@ function matchingScore(actual, expected) {
   return Math.round(200 * matched / (target.length + spoken.length));
 }
 
-export function SpeakingExercise({ words, onReview, onComplete, onRestart }) {
+export function SpeakingExercise({ words, onReview, onComplete, onRestart, mode = 'speaking' }) {
   const [prompts] = useState(() => words.filter(word => word.word).slice(0, 10).map(word => ({
     id: word.id, english: word.example_en || word.word, vietnamese: word.example_vi || word.meaning_vi,
   })));
@@ -107,7 +108,7 @@ export function SpeakingExercise({ words, onReview, onComplete, onRestart }) {
     if (transcript) { onReview(prompt.id); }
     if (index + 1 >= prompts.length) {
       setFinished(true);
-      onComplete('Luyện nói', prompts.length + ' câu');
+      onComplete('Shadowing', prompts.length + ' câu');
       return;
     }
     setIndex(value => value + 1);
@@ -121,10 +122,10 @@ export function SpeakingExercise({ words, onReview, onComplete, onRestart }) {
     <Pressable accessibilityRole="button" onPress={onRestart} style={styles.button}><Text style={styles.white}>Luyện lại</Text></Pressable></View>; }
 
   return <View style={styles.panel}>
-    <Text accessibilityRole="header" style={styles.title}>Luyện nói tự tin</Text>
-    <Text style={styles.muted}>Đọc câu mẫu để nhận phản hồi từ những từ máy nhận ra.</Text>
+    <Text accessibilityRole="header" style={styles.title}>{mode === 'shadowing' ? 'Nghe và nhại lại' : 'Luyện nói tự tin'}</Text>
+    <Text style={styles.muted}>{mode === 'shadowing' ? 'Nghe câu mẫu, sau đó nhại lại để luyện nhịp điệu và phát âm.' : 'Đọc câu mẫu để nhận phản hồi từ những từ máy nhận ra.'}</Text>
     <View style={styles.hero}>
-      <Text style={styles.kicker}>LUYỆN PHÁT ÂM</Text>
+      <Text style={styles.kicker}>{mode === 'shadowing' ? 'CÂU MẪU' : 'LUYỆN PHÁT ÂM'}</Text>
       <Text style={styles.prompt}>{prompt.english}</Text>
       {prompt.vietnamese ? <Text style={styles.translation}>{prompt.vietnamese}</Text> : null}
       <SpeechButton text={prompt.english} rate={0.78} label="Nghe giọng mẫu" />
@@ -148,8 +149,8 @@ export function SpeakingExercise({ words, onReview, onComplete, onRestart }) {
 
 const styles = StyleSheet.create({
   panel: { gap: 13 },
-  title: { fontSize: 23, color: '#1B2434', fontWeight: '900' },
-  muted: { color: '#6B7788', fontSize: 14, lineHeight: 21 },
+  title: { fontSize: 23, color: palette.ink, fontWeight: '900' },
+  muted: { color: palette.muted, fontSize: 14, lineHeight: 21 },
   hero: { padding: 18, backgroundColor: '#087CC4', borderRadius: 20, gap: 10 },
   kicker: { color: '#DCEEFF', fontWeight: '800', fontSize: 12, letterSpacing: 1 },
   prompt: { color: '#FFFFFF', fontSize: 26, fontWeight: '800' },
@@ -158,8 +159,8 @@ const styles = StyleSheet.create({
   stop: { backgroundColor: '#EF4444' },
   white: { color: '#FFFFFF', fontWeight: '800', fontSize: 17 },
   error: { color: '#B42318', backgroundColor: '#FEE9EA', borderRadius: 12, padding: 12 },
-  feedback: { backgroundColor: '#FFFFFF', borderColor: '#E4EBF3', borderWidth: 1, borderRadius: 16, padding: 15, gap: 8 },
-  body: { color: '#1B2434', fontSize: 17 },
+  feedback: { backgroundColor: palette.surface, borderColor: palette.line, borderWidth: 1, borderRadius: 16, padding: 15, gap: 8 },
+  body: { color: palette.ink, fontSize: 17 },
   score: { color: '#22A650', fontSize: 20, fontWeight: '800' },
   next: { padding: 12, alignSelf: 'flex-end' },
   nextText: { color: '#0E86CF', fontWeight: '800' },

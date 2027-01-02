@@ -3,10 +3,11 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Text, TextInput } from '@/components/app-text';
 import { SpeechButton } from '@/components/speech-button';
 import { editorialFont, Icon } from '@/components/visual-ui';
+import { palette as theme } from '@/constants/design-system';
 const modeGroups = [
   { label: 'Luyện kỹ năng', items: [
     { key: 'quiz', label: 'Trắc nghiệm' }, { key: 'cards', label: 'Flashcard' },
-    { key: 'listening', label: 'Luyện nghe' }, { key: 'writing', label: 'Viết từ' }, { key: 'speaking', label: 'Luyện nói' },
+    { key: 'listening', label: 'Nghe và chọn nghĩa' }, { key: 'dictation', label: 'Nghe chép' }, { key: 'writing', label: 'Luyện viết' }, { key: 'speaking', label: 'Giao tiếp' }, { key: 'shadowing', label: 'Shadowing' },
     { key: 'matching', label: 'Ghép cặp' }, { key: 'fill', label: 'Điền từ' },
     { key: 'sentence', label: 'Xếp câu' }, { key: 'exam', label: 'Kiểm tra' },
   ] },
@@ -21,7 +22,7 @@ export function getModeLabel(mode) {
 }
 
 export function ModePicker({ mode, onChange }) {
-  const palette = ['#6675E8', '#1AA2F0', '#22A650', '#FF8A00', '#8B3FE0', '#E85A95'];
+  const colors = [theme.brand, theme.teal, theme.green, theme.amber, theme.violet, '#D86A91'];
   const icons = { quiz: 'target', cards: 'cards', listening: 'volume', writing: 'pen', speaking: 'mic', matching: 'cards', fill: 'pen', sentence: 'book', exam: 'target', review: 'book', plan: 'chart', badges: 'spark' };
   return <View style={styles.modeGroups}>
     <Text style={styles.modeHeading}>Chọn chế độ luyện</Text>
@@ -30,7 +31,7 @@ export function ModePicker({ mode, onChange }) {
       <View style={styles.modeTiles}>{group.items.map((item, index) =>
         <Pressable key={item.key} accessibilityRole="button" accessibilityState={{ selected: mode === item.key }}
           onPress={() => onChange(item.key)} style={[styles.modeTile, mode === item.key && styles.selectedTile]}>
-          <View style={[styles.modeTileIcon, { backgroundColor: palette[index % palette.length] }]}>
+          <View style={[styles.modeTileIcon, { backgroundColor: colors[index % colors.length] }]}>
             <Icon name={icons[item.key]} size={22} color="#FFFFFF" />
           </View>
           <Text style={styles.modeTileText}>{item.label}</Text>
@@ -88,27 +89,27 @@ export function SkillExercise({ mode, words, onReview, onComplete }) {
   </View>;
 }
 const styles = StyleSheet.create({
-  modeHeading: { color: '#1B2434', fontSize: 20, fontWeight: '900' },
+  modeHeading: { color: theme.ink, fontSize: 20, fontWeight: '800' },
   modeTiles: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 8 },
-  modeTile: { width: '48.5%', minHeight: 62, padding: 9, borderRadius: 15, borderWidth: 1, borderColor: '#E4EBF3', backgroundColor: '#FFFFFF', flexDirection: 'row', alignItems: 'center', gap: 8 },
-  selectedTile: { borderColor: '#1AA2F0', backgroundColor: '#E8F3FF' },
+  modeTile: { width: '48.5%', minHeight: 62, padding: 10, borderRadius: 15, borderWidth: 1, borderColor: theme.line, backgroundColor: theme.surface, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  selectedTile: { borderColor: theme.brand, backgroundColor: theme.brandSoft },
   modeTileIcon: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  modeTileText: { flex: 1, color: '#1B2434', fontWeight: '800', fontSize: 14 },
-  currentMode: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: 14, borderRadius: 12, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E4EBF3' },
-  currentModeText: { color: '#1B2434', fontSize: 17, fontWeight: '700' },
+  modeTileText: { flex: 1, color: theme.ink, fontWeight: '700', fontSize: 14 },
+  currentMode: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: 14, borderRadius: 14, backgroundColor: theme.surface, borderWidth: 1, borderColor: theme.line },
+  currentModeText: { color: theme.ink, fontSize: 17, fontWeight: '700' },
   modeGroups: { gap: 12 },
   modeGroup: { gap: 7 },
-  modeLabel: { color: '#6B7788', fontSize: 13, fontWeight: '700' },
+  modeLabel: { color: theme.muted, fontSize: 13, fontWeight: '700' },
     modes: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    mode: { paddingHorizontal: 12, paddingVertical: 9, borderRadius: 16, backgroundColor: '#FFFFFF' },
-    active: { backgroundColor: '#DCEEFF' },
-    modeText: { color: '#6B7788', fontWeight: '600' },
-    activeText: { color: '#0E86CF' },
-    card: { width: '100%', maxWidth: 850, alignSelf: 'center', padding: 20, borderRadius: 19, backgroundColor: '#FFFFFF', gap: 14 },
-    tag: { color: '#0E86CF', fontWeight: '700', fontSize: 12 },
-    title: { color: '#1B2434', fontFamily: editorialFont, fontSize: 29, fontWeight: '500' },
-    description: { color: '#6B7788', fontSize: 16, lineHeight: 24 },
-    input: { borderWidth: 1, borderColor: '#E4EBF3', padding: 14, borderRadius: 12, fontSize: 16, color: '#1B2434' },
-    button: { backgroundColor: '#0E86CF', padding: 14, borderRadius: 13, alignSelf: 'flex-start' },
+    mode: { paddingHorizontal: 12, paddingVertical: 9, borderRadius: 16, backgroundColor: theme.surface },
+    active: { backgroundColor: theme.brandSoft },
+    modeText: { color: theme.muted, fontWeight: '600' },
+    activeText: { color: theme.brandStrong },
+    card: { width: '100%', maxWidth: 850, alignSelf: 'center', padding: 20, borderWidth: 1, borderColor: theme.line, borderRadius: 19, backgroundColor: theme.surface, gap: 14 },
+    tag: { color: theme.brand, fontWeight: '800', fontSize: 12 },
+    title: { color: theme.ink, fontFamily: editorialFont, fontSize: 29, fontWeight: '500' },
+    description: { color: theme.muted, fontSize: 16, lineHeight: 24 },
+    input: { borderWidth: 1, borderColor: theme.line, padding: 14, borderRadius: 12, fontSize: 16, color: theme.ink, backgroundColor: theme.surfaceSoft },
+    button: { backgroundColor: theme.brand, padding: 14, borderRadius: 13, alignSelf: 'flex-start' },
     buttonText: { color: '#FFFFFF', fontWeight: '700' },
 });

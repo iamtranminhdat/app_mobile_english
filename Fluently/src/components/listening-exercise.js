@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/app-text';
 import { SpeechButton } from '@/components/speech-button';
+import { palette } from '@/constants/design-system';
 
 function shuffle(items) {
   const result = [...items];
@@ -48,7 +49,7 @@ export function ListeningExercise({ words, onReview, onComplete, onRestart }) {
   function next() {
     if (index + 1 === questions.length) {
       setFinished(true);
-      onComplete('Luyện nghe', correct + ' / ' + questions.length);
+      onComplete('Luyện nghe', (correct + Number(selected === question.word.id)) + ' / ' + questions.length);
     } else {
       setIndex(value => value + 1);
       setSelected(null);
@@ -94,14 +95,14 @@ export function ListeningExercise({ words, onReview, onComplete, onRestart }) {
 }
 
 const styles = StyleSheet.create({
-  panel: { backgroundColor: '#FFFFFF', borderColor: '#E4EBF3', borderWidth: 1, borderRadius: 16, padding: 18, gap: 13 },
-  title: { color: '#1B2434', fontSize: 26, fontWeight: '700' },
-  body: { color: '#1B2434', fontSize: 16, lineHeight: 24 },
-  caption: { color: '#6B7788', fontSize: 13, fontWeight: '700' },
+  panel: { backgroundColor: palette.surface, borderColor: palette.line, borderWidth: 1, borderRadius: 16, padding: 18, gap: 13 },
+  title: { color: palette.ink, fontSize: 26, fontWeight: '700' },
+  body: { color: palette.ink, fontSize: 16, lineHeight: 24 },
+  caption: { color: palette.muted, fontSize: 13, fontWeight: '700' },
   track: { height: 6, backgroundColor: '#DCEEFF', borderRadius: 4, overflow: 'hidden' },
   fill: { height: '100%', backgroundColor: '#1AA2F0' },
   audio: { gap: 10, alignItems: 'flex-start', backgroundColor: '#EDF3ED', borderRadius: 12, padding: 15 },
-  option: { borderWidth: 1, borderColor: '#E4EBF3', borderRadius: 10, padding: 12 },
+  option: { borderWidth: 1, borderColor: palette.line, borderRadius: 10, padding: 12 },
   right: { backgroundColor: '#E1F6E9', borderColor: '#22A650' },
   wrong: { backgroundColor: '#FEE9EA', borderColor: '#EF4444' },
   primary: { backgroundColor: '#0E86CF', borderRadius: 10, padding: 13, alignSelf: 'flex-start' },

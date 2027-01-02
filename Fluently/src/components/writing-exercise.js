@@ -3,6 +3,7 @@ import { AccessibilityInfo, Animated, Easing, Platform, Pressable, StyleSheet, V
 import { useAudioPlayer } from 'expo-audio';
 import { Text, TextInput } from '@/components/app-text';
 import { SpeechButton } from '@/components/speech-button';
+import { palette } from '@/constants/design-system';
 import { Icon } from '@/components/visual-ui';
 
 const correctSound = require('../../assets/sounds/correct.wav');
@@ -130,17 +131,17 @@ export function WritingExercise({ words, onReview, onComplete, onRestart }) {
 
 const styles = StyleSheet.create({
   panel: { width: '100%', maxWidth: 850, alignSelf: 'center', padding: 22, borderRadius: 22, gap: 14,
-    backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#DCE7F1', elevation: 2, shadowColor: '#17324D', shadowOpacity: 0.07, shadowRadius: 10 },
+    backgroundColor: palette.surface, borderWidth: 1, borderColor: palette.line, elevation: 2, shadowColor: '#17324D', shadowOpacity: 0.07, shadowRadius: 10 },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  kicker: { color: '#087CC4', fontWeight: '800', fontSize: 12, letterSpacing: 0.8 },
+  kicker: { color: palette.brandStrong, fontWeight: '800', fontSize: 12, letterSpacing: 0.8 },
   sound: { flexDirection: 'row', alignItems: 'center', gap: 5, padding: 7, borderRadius: 12, backgroundColor: '#EAF4FF' },
   soundText: { color: '#42627F', fontSize: 12, fontWeight: '700' },
   track: { height: 7, borderRadius: 4, backgroundColor: '#E4EFF8', overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 4, backgroundColor: '#159BE5' },
-  caption: { color: '#52687D', fontSize: 15 },
-  title: { color: '#17324D', fontSize: 28, fontWeight: '800' },
-  score: { color: '#187847', fontSize: 24, fontWeight: '800' },
-  input: { borderWidth: 1, borderColor: '#DCE7F1', borderRadius: 14, padding: 15, fontSize: 17, color: '#17324D', backgroundColor: '#F8FBFF' },
+  caption: { color: palette.muted, fontSize: 15 },
+  title: { color: palette.ink, fontSize: 28, fontWeight: '800' },
+  score: { color: palette.green, fontSize: 24, fontWeight: '800' },
+  input: { borderWidth: 1, borderColor: palette.line, borderRadius: 14, padding: 15, fontSize: 17, color: '#17324D', backgroundColor: '#F8FBFF' },
   inputRight: { borderColor: '#60B887', backgroundColor: '#E9F8EF' },
   inputWrong: { borderColor: '#E88B83', backgroundColor: '#FFF0EF' },
   feedback: { padding: 15, borderRadius: 16, gap: 4 },

@@ -1,5 +1,6 @@
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/app-text';
+import { palette } from '@/constants/design-system';
 
 export const editorialFont = 'FluentlySansBold';
 
@@ -54,7 +55,7 @@ export function LessonTile({ lesson, onPress, index = 0 }) {
 const styles = StyleSheet.create({
   logo: { width: 42, height: 42 },
   brandMark: { width: 39, height: 39, borderRadius: 10, backgroundColor: '#0E86CF', alignItems: 'center', justifyContent: 'center' },
-  lesson: { flexGrow: 1, minWidth: 0, borderRadius: 22, overflow: 'hidden', backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E4EBF3', elevation: 2 },
+  lesson: { flexGrow: 1, minWidth: 0, borderRadius: 22, overflow: 'hidden', backgroundColor: palette.surface, borderWidth: 1, borderColor: palette.line, elevation: 2 },
   lessonCover: { height: 122, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   coverDecor: { position: 'absolute', width: 180, height: 180, borderRadius: 100, right: -40, bottom: -100, backgroundColor: '#FFFFFF88' },
   coverIcon: { width: 76, height: 76, borderRadius: 27, backgroundColor: '#FFFFFFB8', alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-6deg' }] },
@@ -63,10 +64,10 @@ const styles = StyleSheet.create({
   lessonInfo: { padding: 14, gap: 7 },
   lessonTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   level: { color: '#0E86CF', fontSize: 11, fontWeight: '700', letterSpacing: 1 },
-  number: { color: '#6B7788', fontSize: 13, fontVariant: ['tabular-nums'] },
-  lessonTitle: { fontFamily: editorialFont, fontSize: 24, lineHeight: 30, color: '#1B2434', fontWeight: '500' },
-  description: { color: '#6B7788', fontSize: 15, lineHeight: 22 },
-  lessonFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 'auto', paddingTop: 12, borderTopWidth: 1, borderColor: '#E4EBF3' },
-  meta: { color: '#6B7788', fontSize: 12, fontWeight: '600', flexShrink: 1 },
+  number: { color: palette.muted, fontSize: 13, fontVariant: ['tabular-nums'] },
+  lessonTitle: { fontFamily: editorialFont, fontSize: 24, lineHeight: 30, color: palette.ink, fontWeight: '500' },
+  description: { color: palette.muted, fontSize: 15, lineHeight: 22 },
+  lessonFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 'auto', paddingTop: 12, borderTopWidth: 1, borderColor: palette.line },
+  meta: { color: palette.muted, fontSize: 12, fontWeight: '600', flexShrink: 1 },
   pressed: { opacity: 0.72 },
 });
