@@ -10,6 +10,8 @@ import { DictationExercise } from '@/components/dictation-exercise';
 import { SpeechButton } from '@/components/speech-button';
 import { editorialFont, Icon } from '@/components/visual-ui';
 import { palette } from '@/constants/design-system';
+import { ToeicExam } from '@/components/toeic-exam';
+import { ShadowingExercise } from '@/components/shadowing-exercise';
 
 function shuffle(items) {
   const result = [...items];
@@ -524,49 +526,8 @@ export function ReviewExercise({ words, schedule, onRate, onComplete, onRestart 
   </Panel>;
 }
 
-export function ExamExercise({ words, onReview, onComplete, onRestart }) {
-  const [questions] = useState(() => {
-    const pool = shuffle(uniqueWords(words));
-    return pool.slice(0, 10).map(word => ({
-      word,
-      options: shuffle([word.meaning_vi, ...shuffle(pool.filter(item => item.id !== word.id)).slice(0, 3).map(item => item.meaning_vi)]),
-    }));
-  });
-  const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState([]);
-  const [finished, setFinished] = useState(false);
-  const question = questions[index];
-  const correct = answers.filter(item => item.correct).length;
-  function answer(option) {
-    if (answers.length > index) { return; }
-    const next = [...answers, { word: question.word, selected: option, correct: option === question.word.meaning_vi }];
-    setAnswers(next);
-    onReview(question.word.id);
-    if (index + 1 === questions.length) {
-      setFinished(true);
-      onComplete('Kiểm tra', next.filter(item => item.correct).length + ' / ' + questions.length);
-    }
-  }
-  if (questions.length < 2) { return <Panel><Text style={styles.body}>Cần ít nhất hai từ vựng để tạo bài kiểm tra.</Text></Panel>; }
-  if (finished) { return <>
-    <Result title="Kết quả kiểm tra" score={correct + ' / ' + questions.length} onRestart={onRestart} />
-    <Panel><Text style={styles.heading}>Xem lại đáp án</Text>
-      {answers.map((item, i) => <View key={i} style={styles.entry}>
-        <Text style={styles.body}>{i + 1}. {item.word.word} · {item.correct ? 'Đúng' : 'Chưa đúng'}</Text>
-        <Text style={styles.caption}>Đáp án: {item.word.meaning_vi}{!item.correct ? ' · Bạn chọn: ' + item.selected : ''}</Text>
-      </View>)}
-    </Panel>
-  </>; }
-  return <Panel>
-    <Progress current={index + 1} total={questions.length} />
-    <Text style={styles.heading}>“{question.word.word}” có nghĩa là gì?</Text>
-    {question.options.map(option => <Pressable key={option} disabled={answers.length > index} onPress={() => answer(option)}
-      style={[styles.choice, answers.length > index && option === question.word.meaning_vi && styles.matched,
-        answers[index]?.selected === option && !answers[index].correct && styles.incorrect]}>
-      <Text style={styles.choiceText}>{option}</Text>
-    </Pressable>)}
-    {answers.length > index ? <Button onPress={() => setIndex(value => value + 1)}>Câu tiếp theo</Button> : null}
-  </Panel>;
+export function ExamExercise(props) {
+  return <ToeicExam {...props} />;
 }
 
 export function StudyOverview({ mode, words, schedule, sessions, goal, reviewed, onOpen, onGoalChange }) {
@@ -739,7 +700,7 @@ export function StudyMode(props) {
   if (mode === 'writing') { return <WritingExercise {...props} />; }
   if (mode === 'cards') { return <FlashcardExercise {...props} />; }
   if (mode === 'speaking') { return <ConversationExercise {...props} />; }
-  if (mode === 'shadowing') { return <SpeakingExercise {...props} mode="shadowing" />; }
+  if (mode === 'shadowing') { return <ShadowingExercise {...props} />; }
   if (mode === 'listening') { return <ListeningExercise {...props} />; }
   if (mode === 'dictation') { return <DictationExercise {...props} />; }
   if (mode === 'matching') { return <MatchingExercise {...props} />; }

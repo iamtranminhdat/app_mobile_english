@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/app-text';
 import { editorialFont, Icon } from '@/components/visual-ui';
 import { SpeechButton } from '@/components/speech-button';
@@ -7,29 +7,36 @@ import { palette } from '@/constants/design-system';
 const colors = ['#32B5F1', '#38C985', '#A46BFA', '#FFA43B'];
 const covers = ['#1D3B59', '#493445', '#302C50', '#21433D'];
 
-function FeatureCard({ title, detail, icon, color, cover, onPress }) {
+function youtubeId(url) {
+  if (!url) { return null; }
+  const match = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  return match?.[1] || null;
+}
+
+function FeatureCard({ title, detail, icon, color, cover, level, image, isVideo, onPress }) {
   return <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.feature, pressed && styles.pressed]}>
     <View style={[styles.cover, { backgroundColor: cover }]}>
-      <View style={styles.decor} />
-      <View style={[styles.featureIcon, { backgroundColor: color }]}><Icon name={icon} size={34} color="#FFFFFF" /></View>
-      <View style={styles.coverTag}><Text style={styles.tag}>HỌC NGAY</Text></View>
+      {image ? <Image source={{ uri: image }} resizeMode="cover" style={styles.coverImage} /> : null}
+      {!image ? <View style={styles.decor} /> : <View style={styles.imageShade} />}
+      {!image ? <View style={[styles.featureIcon, { backgroundColor: color }]}><Icon name={icon} size={34} color="#FFFFFF" /></View> : null}
+      <View style={styles.coverTop}><View style={styles.coverTag}><Text style={styles.tag}>{isVideo ? '▶ YOUTUBE' : '✦ BÀI HỌC'}</Text></View><Text style={styles.levelBadge}>{level || 'A1'}</Text></View>
       <View style={[styles.coverArrow, { backgroundColor: color }]}><Icon name="arrow" size={15} color="#FFFFFF" /></View>
     </View>
-    <View style={styles.featureInfo}><Text numberOfLines={1} style={styles.featureTitle}>{title}</Text>
+    <View style={styles.featureInfo}><Text numberOfLines={2} style={styles.featureTitle}>{title}</Text>
       <Text numberOfLines={2} style={styles.subtitle}>{detail}</Text></View>
   </Pressable>;
 }
 
 function SkillTile({ item, desktop, wide }) {
   return <Pressable accessibilityRole="button" onPress={item.onPress} style={({ pressed }) => [styles.skillTile, wide && styles.skillTileWide, desktop && styles.skillTileDesktop, { backgroundColor: item.background, borderColor: item.border }, pressed && styles.pressed]}>
-    <View style={styles.skillTileTop}><Text style={[styles.skillTag, { color: item.color }]}>{item.tag}</Text><Icon name="arrow" size={15} color={item.color} /></View>
+    <View style={styles.skillTileTop}><Text style={[styles.skillTag, { color: item.color, backgroundColor: item.color + '18' }]}>{item.tag}</Text><View style={[styles.skillArrow, { backgroundColor: item.color + '20' }]}><Icon name="arrow" size={14} color={item.color} /></View></View>
     <Text numberOfLines={2} style={styles.skillTitle}>{item.title}</Text><Text numberOfLines={3} style={styles.skillDetail}>{item.detail}</Text>
-    <View style={[styles.skillDecoration, { backgroundColor: item.color + '20' }]}><Icon name={item.icon} size={34} color={item.color} /></View>
+    <View style={[styles.skillDecoration, { backgroundColor: item.color + '20', borderColor: item.color + '30' }]}><Icon name={item.icon} size={29} color={item.color} /></View>
   </Pressable>;
 }
 
 export function HomeDashboard({ name, lessons, grammar, words, savedCount, reviewed, goal, sessions, wide, desktop, source, configured,
-  onPractice, onCourses, onProfile, onLesson, onGrammar, onWords, onAddWord, onReload }) {
+  onPractice, onCourses, onProfile, onLesson, onGrammar, onWords, onAddWord, onReload, onStories, onGames }) {
   const today = new Date();
   const activityCounts = new Map();
   sessions.forEach(session => {
@@ -59,10 +66,10 @@ export function HomeDashboard({ name, lessons, grammar, words, savedCount, revie
     { tag: 'A1 → C2', title: 'Ngữ pháp', detail: 'Cấu trúc và ví dụ theo trình độ', icon: 'book', color: '#FFAB55', background: '#2A1D20', border: '#9A4B16', onPress: () => onGrammar(null) },
     { tag: 'VIẾT MỖI NGÀY', title: 'Luyện viết', detail: 'Từ vựng trong câu', icon: 'pen', color: '#F68BB7', background: '#2D1830', border: '#963363', onPress: () => onPractice('writing') },
     { tag: 'GIAO TIẾP', title: 'Luyện nói', detail: 'Tự trả lời câu hỏi tiếng Anh', icon: 'mic', color: '#49D2A5', background: '#112B2B', border: '#087960', onPress: () => onPractice('speaking') },
-    { tag: 'TOEIC', title: 'Từ vựng TOEIC', detail: 'Làm câu hỏi trắc nghiệm từ vựng', icon: 'target', color: '#61B7FF', background: '#17203D', border: '#2852B5', onPress: () => onPractice('exam') },
-    { tag: 'TOEIC', title: 'Luyện câu TOEIC', detail: 'Sắp xếp từ thành câu tiếng Anh', icon: 'book', color: '#F68BB7', background: '#2D1830', border: '#963363', onPress: () => onPractice('sentence') },
-    { tag: 'VỪA CHƠI VỪA HỌC', title: 'Trò chơi', detail: 'Ghép từ với nghĩa', icon: 'cards', color: '#F7C853', background: '#2B2118', border: '#A35A0C', onPress: () => onPractice('matching') },
+    { tag: 'TOEIC', title: 'Luyện đề TOEIC', detail: 'Làm bài trắc nghiệm và xem điểm', icon: 'target', color: '#F68BB7', background: '#2D1830', border: '#963363', onPress: () => onPractice('exam') },
+    { tag: 'VỪA CHƠI VỪA HỌC', title: 'Trò chơi', detail: 'Luyện gõ, đoán từ, nối từ theo chủ đề', icon: 'cards', color: '#F7C853', background: '#2B2118', border: '#A35A0C', onPress: onGames },
     { tag: 'THƯ VIỆN', title: 'Bài học', detail: 'Học từ vựng và ngữ pháp theo chủ đề', icon: 'book', color: '#A8DC62', background: '#1D2A1D', border: '#578829', onPress: lessons[0] ? () => onLesson(lessons[0]) : onCourses },
+    { tag: 'ĐỌC HIỂU', title: 'Truyện', detail: 'Đọc truyện cổ tích song ngữ', icon: 'book', color: '#F6C86B', background: '#302718', border: '#A66A19', onPress: onStories },
   ];
   const monthLabel = today.toLocaleDateString('vi-VN', { month: 'long' }).toLocaleUpperCase('vi-VN');
   return <View style={[styles.stack, desktop && styles.stackDesktop]}>
@@ -80,7 +87,7 @@ export function HomeDashboard({ name, lessons, grammar, words, savedCount, revie
     <View style={styles.skillGrid}>{tiles.map(tile => <SkillTile key={tile.title} item={tile} desktop={desktop} wide={wide} />)}</View>
     <View style={[styles.learningLayout, desktop && styles.learningLayoutDesktop]}>
       <View style={styles.learningMain}>
-        <View style={[styles.progressPanel, !desktop && styles.progressPanelMobile]}>
+        <View style={[styles.progressPanel, desktop && styles.progressPanelDesktop, !desktop && styles.progressPanelMobile]}>
           <View style={[styles.progressHeader, !desktop && styles.progressHeaderMobile]}><View><Text style={styles.progressTitle}>Tiến độ 90 ngày</Text><Text style={styles.progressCaption}>Mỗi ô là một ngày học. Càng đậm, bạn càng chăm chỉ.</Text></View><View style={styles.heatLegend}><Text style={styles.heatLegendText}>Ít</Text>{[0, 1, 2, 3].map(level => <View key={level} style={[styles.heatLegendCell, level > 0 && styles['heatLevel' + level]]} />)}<Text style={styles.heatLegendText}>Nhiều</Text></View></View>
           <View style={[styles.heatContent, !desktop && styles.heatContentMobile]}><View style={[styles.heatGraph, !desktop && styles.heatGraphMobile]}><View style={styles.heatLabels}>{['T2', 'T4', 'T6', 'CN'].map(day => <Text key={day} style={styles.heatDayLabel}>{day}</Text>)}</View><ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.heatScroll}><View style={styles.heatGrid}>{heatmap.map((week, index) => <View key={index} style={styles.heatColumn}>{week.map(day => { const level = day.count === 0 ? 0 : day.count === 1 ? 1 : day.count < 4 ? 2 : 3; return <View key={day.key} style={[styles.heatCell, styles['heatLevel' + level], day.today && styles.heatToday]} />; })}</View>)}</View></ScrollView></View>
             <View style={[styles.heatMetrics, !desktop && styles.heatMetricsMobile]}>
@@ -99,7 +106,11 @@ export function HomeDashboard({ name, lessons, grammar, words, savedCount, revie
         </View>
       </View> : null}
     </View>
-    <View style={styles.section}><Heading title="Bài học nổi bật hôm nay" action="Xem tất cả" onPress={onCourses} /><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.shelf}>{lessons.slice(0, 12).map((lesson, index) => <FeatureCard key={lesson.id} title={lesson.title} detail={lesson.description || 'Bài học tương tác'} icon="book" color={colors[index % 4]} cover={covers[index % 4]} onPress={() => onLesson(lesson)} />)}</ScrollView></View>
+    <View style={styles.section}><Heading title="Bài học nổi bật hôm nay" action="Xem tất cả" onPress={onCourses} /><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.shelf}>{lessons.slice(0, 12).map((lesson, index) => {
+      const videoUrl = lesson.youtube_url || lesson.video_url || lesson.video;
+      const image = lesson.thumbnail_url || lesson.thumbnail || lesson.image_url || (youtubeId(videoUrl) ? `https://img.youtube.com/vi/${youtubeId(videoUrl)}/hqdefault.jpg` : null);
+      return <FeatureCard key={lesson.id} title={lesson.title} detail={lesson.description || 'Bài học tương tác'} icon="book" color={colors[index % 4]} cover={covers[index % 4]} level={lesson.level} image={image} isVideo={Boolean(videoUrl)} onPress={() => onLesson(lesson)} />;
+    })}</ScrollView></View>
     <View style={styles.section}><Heading title="Từ vựng mỗi ngày" action="Ôn tập" onPress={() => onPractice('review')} /><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.shelf}>{words.slice(0, 12).map((word, index) => <View key={word.id} style={styles.wordFeature}><View style={[styles.cover, { backgroundColor: covers[index % 4] }]}><View style={styles.decor} /><View style={[styles.featureIcon, { backgroundColor: colors[index % 4] }]}><Icon name="book" size={32} color="#FFFFFF" /></View></View><View style={styles.featureInfo}><Text style={styles.featureTitle}>{word.word}</Text><Text style={styles.subtitle}>{word.meaning_vi}</Text><SpeechButton text={word.word} label="Nghe" /></View></View>)}</ScrollView></View>
     <View style={styles.section}><Heading title="Ngữ pháp thực hành" action="Mở bài giảng" onPress={() => onGrammar(null)} /><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.shelf}>{grammar.slice(0, 8).map((item, index) => <FeatureCard key={item.id} title={item.title} detail={item.structure || 'Bài giảng ngữ pháp'} icon="book" color={colors[index % 4]} cover={covers[index % 4]} onPress={() => onGrammar(item)} />)}</ScrollView></View>
     <View style={styles.streakHead}><Text style={styles.subtitle}>{source === 'live' ? 'Nội dung đã cập nhật' : source === 'loading' ? 'Đang tải nội dung' : 'Đang dùng nội dung mẫu'}</Text>{configured ? <Text onPress={onReload} style={styles.link}>Tải lại</Text> : null}</View>
@@ -143,22 +154,24 @@ const styles = StyleSheet.create({
   checkinButton: { minHeight: 42, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, paddingHorizontal: 13, borderRadius: 12, backgroundColor: '#288FCC' },
   checkinText: { color: '#FFFFFF', fontSize: 10, fontWeight: '900' },
   learningLayout: { gap: 18 },
-  learningLayoutDesktop: { flexDirection: 'row', alignItems: 'flex-start', gap: 20 },
+  learningLayoutDesktop: { flexDirection: 'row', alignItems: 'stretch', gap: 20 },
   learningMain: { flex: 1, minWidth: 0, gap: 20 },
+  progressPanelDesktop: { flex: 1, minHeight: 410 },
   todayHeading: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginTop: 2 },
   todayTitle: { color: palette.ink, fontFamily: editorialFont, fontSize: 24, fontWeight: '900' },
   todayHint: { marginTop: 4, color: palette.brandStrong, fontSize: 12 },
   todayMinutes: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 7, borderWidth: 1, borderColor: '#57412E', borderRadius: 12, backgroundColor: '#29231F' },
   todayMinutesText: { color: '#F0C17A', fontSize: 10, fontWeight: '800' },
   skillGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10 },
-  skillTile: { width: '48.5%', minHeight: 133, padding: 13, borderWidth: 1, borderRadius: 15, overflow: 'hidden' },
-  skillTileWide: { width: '31.7%', minHeight: 160, padding: 14 },
-  skillTileDesktop: { width: '19%', height: 194, padding: 15 },
-  skillTileTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 5 },
-  skillTag: { paddingHorizontal: 7, paddingVertical: 5, borderRadius: 7, backgroundColor: '#0D1420', fontSize: 7, fontWeight: '900', letterSpacing: 0.5 },
-  skillTitle: { marginTop: 12, color: '#F4F7FB', fontSize: 15, fontWeight: '900' },
-  skillDetail: { maxWidth: '85%', marginTop: 4, color: '#A9BACB', fontSize: 9, lineHeight: 14 },
-  skillDecoration: { position: 'absolute', width: 72, height: 72, right: -13, bottom: -16, borderRadius: 38, alignItems: 'center', justifyContent: 'center' },
+  skillTile: { width: '48.5%', minHeight: 148, padding: 15, borderWidth: 1, borderRadius: 18, overflow: 'hidden', justifyContent: 'flex-start' },
+  skillTileWide: { width: '31.7%', minHeight: 158, padding: 16 },
+  skillTileDesktop: { width: '19%', height: 180, padding: 16 },
+  skillTileTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 7 },
+  skillTag: { maxWidth: '82%', paddingHorizontal: 9, paddingVertical: 6, borderRadius: 8, fontSize: 8, fontWeight: '900', letterSpacing: 0.55 },
+  skillArrow: { width: 27, height: 27, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
+  skillTitle: { marginTop: 13, color: '#F4F7FB', fontSize: 17, fontWeight: '900', letterSpacing: -0.2 },
+  skillDetail: { maxWidth: '83%', marginTop: 5, color: '#B5C2D0', fontSize: 10, lineHeight: 15 },
+  skillDecoration: { position: 'absolute', width: 66, height: 66, right: -9, bottom: -7, borderRadius: 35, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   progressPanel: { minHeight: 365, padding: 18, borderWidth: 1, borderColor: '#2C3B54', borderRadius: 17, backgroundColor: '#191F31', gap: 14 },
   progressPanelMobile: { minHeight: 0, padding: 13, gap: 12 },
   progressHeader: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 },
@@ -192,8 +205,8 @@ const styles = StyleSheet.create({
   progressFooter: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 6, paddingTop: 9, borderTopWidth: 1, borderTopColor: palette.line },
   progressFooterText: { color: palette.text, fontSize: 9, fontWeight: '700' },
   progressFooterAccent: { color: palette.brandStrong, fontSize: 9, fontWeight: '700' },
-  rightRail: { width: 330, gap: 13 },
-  railCard: { padding: 15, borderWidth: 1, borderColor: '#2C3B54', borderRadius: 16, backgroundColor: '#191F31', gap: 9 },
+  rightRail: { width: 330, minHeight: 410, gap: 13, alignSelf: 'stretch' },
+  railCard: { flex: 1, minHeight: 0, padding: 15, borderWidth: 1, borderColor: '#2C3B54', borderRadius: 16, backgroundColor: '#191F31', gap: 7 },
   railCardHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   railIcon: { width: 32, height: 32, borderRadius: 11, backgroundColor: '#3A2E38', alignItems: 'center', justifyContent: 'center' },
   railIconBlue: { backgroundColor: '#193B51' },
@@ -207,8 +220,8 @@ const styles = StyleSheet.create({
   railFootAccent: { color: '#D5B5FF', fontSize: 8, fontWeight: '700' },
   railAction: { minHeight: 36, marginTop: 2, paddingHorizontal: 11, borderRadius: 10, backgroundColor: '#168BC0', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   railActionText: { color: '#FFFFFF', fontSize: 10, fontWeight: '800' },
-  recommendationRow: { minHeight: 57, flexDirection: 'row', alignItems: 'center', gap: 9, paddingVertical: 7, borderTopWidth: 1, borderTopColor: '#2B3546' },
-  recommendationIcon: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  recommendationRow: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 9, paddingVertical: 4, borderTopWidth: 1, borderTopColor: '#2B3546' },
+  recommendationIcon: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   recommendationCopy: { flex: 1, minWidth: 0 },
   recommendationTitle: { color: '#F1F5F9', fontSize: 10, fontWeight: '800' },
   recommendationDetail: { marginTop: 3, color: palette.muted, fontSize: 8 },
@@ -272,13 +285,17 @@ const styles = StyleSheet.create({
   sectionTitle: { color: palette.ink, fontFamily: editorialFont, fontSize: 19, fontWeight: '900', flexShrink: 1 },
   link: { color: palette.brand, fontSize: 11, fontWeight: '800' },
   shelf: { gap: 10, paddingBottom: 6, paddingRight: 4 },
-  feature: { width: 232, backgroundColor: palette.surface, borderRadius: 17, borderWidth: 1, borderColor: palette.line, overflow: 'hidden' },
+  feature: { width: 286, backgroundColor: palette.surface, borderRadius: 17, borderWidth: 1, borderColor: '#2C4260', overflow: 'hidden' },
   wordFeature: { width: 205, backgroundColor: palette.surface, borderRadius: 17, borderWidth: 1, borderColor: palette.line, overflow: 'hidden' },
-  cover: { height: 122, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  cover: { height: 165, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  coverImage: { ...StyleSheet.absoluteFillObject },
+  imageShade: { ...StyleSheet.absoluteFillObject, backgroundColor: '#0B142233' },
   decor: { position: 'absolute', width: 180, height: 180, borderRadius: 100, right: -40, bottom: -100, backgroundColor: '#FFFFFF88' },
   featureIcon: { width: 68, height: 68, borderRadius: 24, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-6deg' }] },
-  coverTag: { position: 'absolute', top: 9, left: 9, backgroundColor: '#FFFFFFCC', padding: 5, borderRadius: 9 },
-  tag: { color: '#405665', fontSize: 9, fontWeight: '900' },
+  coverTop: { position: 'absolute', top: 9, left: 9, right: 9, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
+  coverTag: { backgroundColor: '#FFFFFFE8', paddingHorizontal: 8, paddingVertical: 5, borderRadius: 8 },
+  tag: { color: '#B4232E', fontSize: 9, fontWeight: '900' },
+  levelBadge: { overflow: 'hidden', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 5, backgroundColor: '#DDF7E7', color: '#167045', fontSize: 10, fontWeight: '900' },
   coverArrow: { position: 'absolute', right: 10, bottom: 10, borderRadius: 13, padding: 5 },
   featureInfo: { padding: 13, gap: 5 },
   featureTitle: { color: palette.ink, fontSize: 16, fontWeight: '900' },

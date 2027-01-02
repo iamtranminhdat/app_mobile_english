@@ -8,6 +8,9 @@ Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
 Route::view('/account', 'auth.account')->name('account');
 Route::view('/learn', 'learn.index')->name('learn.index');
+Route::view('/learn/practice', 'learn.practice')->name('learn.practice');
+Route::view('/learn/toeic', 'learn.toeic')->name('learn.toeic');
+Route::view('/learn/stories', 'learn.stories')->name('learn.stories');
 Route::get('/learn/lessons/{lesson}', fn (int $lesson): \Illuminate\Contracts\View\View => view('learn.lesson', ['lessonId' => $lesson]))
     ->whereNumber('lesson')
     ->name('learn.lessons.show');

@@ -7,6 +7,8 @@ import { palette } from '@/constants/design-system';
 const menu = [
   { key: 'home', title: 'Trang chủ', icon: 'home', color: '#1AA2F0' },
   { key: 'courses', title: 'Từ vựng', icon: 'book', color: '#8B3FE0' },
+  { key: 'stories', title: 'Truyện', icon: 'book', color: '#D97706' },
+  { key: 'games', title: 'Trò chơi', icon: 'spark', color: '#F2B95E' },
   { key: 'grammar', title: 'Ngữ pháp', icon: 'book', color: '#FF8A00' },
   { key: 'words', title: 'Sổ từ vựng', icon: 'cards', color: '#22A650' },
   { key: 'practice', title: 'Học từ vựng', icon: 'target', color: '#FF8A00' },

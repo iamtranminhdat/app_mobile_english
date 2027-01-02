@@ -10,9 +10,13 @@ import { QuizPanel, QuizResult } from '@/components/quiz-panel';
 import { StatsPanel } from '@/components/stats-panel';
 import { NavigationShell } from '@/components/navigation-shell';
 import { HomeDashboard } from '@/components/home-dashboard';
+import { StoryLibrary } from '@/components/story-library';
+import { GamesHub } from '@/components/games-hub';
+import { TypingGame } from '@/components/typing-game';
+import { VocabularyPaths } from '@/components/vocabulary-paths';
 import { GrammarPractice } from '@/components/grammar-practice';
 import { NotebookForm, StudyMode, createQuizQuestions, dueWords, nextReview, studyModes } from '@/components/study-tools';
-import { BrandMark, editorialFont, Icon, LessonTile } from '@/components/visual-ui';
+import { BrandMark, editorialFont, Icon } from '@/components/visual-ui';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text, TextInput } from '@/components/app-text';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -25,7 +29,9 @@ const colors = {
 };
 const tabs = [
     { key: 'home', label: 'Trang chủ', icon: 'home' },
-    { key: 'courses', label: 'Bài học', icon: 'book' },
+    { key: 'courses', label: 'Từ vựng', icon: 'cards' },
+    { key: 'stories', label: 'Truyện', icon: 'book' },
+    { key: 'games', label: 'Trò chơi', icon: 'spark' },
     { key: 'grammar', label: 'Ngữ pháp', icon: 'book' },
     { key: 'words', label: 'Từ vựng', icon: 'cards' },
     { key: 'practice', label: 'Luyện tập', icon: 'target' },
@@ -80,9 +86,6 @@ function WordCard({ word, isReviewed, onToggleReview, isSaved, onSave, onDelete 
     </View>;
 }
 
-function LessonCard({ lesson, onPress, index = 0 }) {
-    return <LessonTile lesson={lesson} index={index} onPress={onPress}/>;
-}
 export default function LearningApp() {
     const { width } = useWindowDimensions();
     const wide = width >= 760;
@@ -97,7 +100,6 @@ export default function LearningApp() {
     const [source, setSource] = useState(apiBase ? 'loading' : 'sample');
     const [reload, setReload] = useState(0);
     const [query, setQuery] = useState('');
-    const [level, setLevel] = useState('All');
     const [initialProgress] = useState(readProgress);
     const [reviewed, setReviewed] = useState(initialProgress.reviewed);
     const [saved, setSaved] = useState(initialProgress.saved);
@@ -241,7 +243,7 @@ export default function LearningApp() {
         return () => { active = false; };
     }, [detail]);
     function rememberPage() {
-        pageHistory.current.push({ tab, detail, practiceView, exerciseMode, practiceWords, query, level, savedOnly, notebookOnly, visibleWordCount });
+        pageHistory.current.push({ tab, detail, practiceView, exerciseMode, practiceWords, query, savedOnly, notebookOnly, visibleWordCount });
     }
     function openDetail(item) {
         rememberPage();
@@ -260,7 +262,6 @@ export default function LearningApp() {
         setExerciseMode(previous.exerciseMode);
         setPracticeWords(previous.practiceWords);
         setQuery(previous.query);
-        setLevel(previous.level);
         setSavedOnly(previous.savedOnly);
         setNotebookOnly(previous.notebookOnly);
         setVisibleWordCount(previous.visibleWordCount);
@@ -345,8 +346,6 @@ export default function LearningApp() {
     const allWords = [...words, ...customWords];
     const filteredWords = allWords.filter(word => (!notebookOnly || customWords.some(item => item.id === word.id)) && (!savedOnly || saved.includes(word.id)) &&
         [word.word, word.meaning_vi, word.topic].join(' ').toLocaleLowerCase().includes(query.toLocaleLowerCase()));
-    const filteredLessons = lessons.filter(lesson => (level === 'All' || lesson.level === level) &&
-        (lesson.title + ' ' + (lesson.description ?? '')).toLocaleLowerCase().includes(query.toLocaleLowerCase()));
     if (authLoading) {
         return <SafeAreaView style={styles.authLoading} edges={['top', 'bottom']}><ActivityIndicator size="large" color={colors.accent} /><Text style={styles.authLoadingText}>Đang kiểm tra tài khoản…</Text></SafeAreaView>;
     }
@@ -390,24 +389,10 @@ export default function LearningApp() {
                 <GrammarPractice item={detail.item} onComplete={recordSession} />
               </>}
             </View> : null}
-            {!detail && tab === 'home' ? <HomeDashboard name={profileName} level={profileLevel} desktop={width >= 1280} lessons={lessons} grammar={grammar} onGrammar={item => item ? openDetail({ kind: 'grammar', item }) : navigate('grammar')} onAddWord={() => { navigate('words'); setShowNotebookForm(true); }} words={allWords} savedCount={saved.length} reviewed={reviewed.length} goal={goal} sessions={sessions} wide={wide} source={source} configured={Boolean(apiBase)} dueCount={dueWords(allWords, reviewSchedule).length} onPractice={openPractice} onCourses={() => navigate('courses')} onProfile={() => navigate('stats')} onLesson={item => openDetail({ kind: 'lesson', item })} onReload={() => setReload(value => value + 1)}/> : null}
-            {!detail && tab === 'courses' ? <View style={styles.stack}>
-              <PageIntro icon="book" eyebrow="THƯ VIỆN" title="Bộ chủ đề từ vựng" description="Học từ mới theo chủ đề và trình độ." tint="#6841B8" background="#F0E9FF" />
-              <View style={styles.searchBox}><Icon name="search" size={20} color="#6B7788"/>
-                <TextInput accessibilityLabel="Tìm bài học" placeholder="Tìm bài học..." value={query} onChangeText={setQuery} style={styles.searchInput}/>
-              </View>
-              <View style={styles.chips}>
-                {['All', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(value => <Pressable key={value} onPress={() => setLevel(value)} style={[styles.chip, level === value && styles.activeItem]}>
-                    <Text style={[styles.chipText, level === value && styles.activeText]}>{value === 'All' ? 'Tất cả' : value}</Text>
-                  </Pressable>)}
-              </View>
-              <View style={[styles.libraryGrid, wide && styles.libraryGridWide]}>
-                {filteredLessons.map((lesson, index) => <View key={lesson.id} style={wide && styles.libraryItem}>
-                  <LessonCard lesson={lesson} index={index} onPress={() => openDetail({ kind: 'lesson', item: lesson })}/>
-                </View>)}
-              </View>
-              {filteredLessons.length === 0 ? <Text style={styles.muted}>Không tìm thấy bài học.</Text> : null}
-            </View> : null}
+            {!detail && tab === 'home' ? <HomeDashboard name={profileName} level={profileLevel} desktop={width >= 1280} lessons={lessons} grammar={grammar} onGrammar={item => item ? openDetail({ kind: 'grammar', item }) : navigate('grammar')} onAddWord={() => { navigate('words'); setShowNotebookForm(true); }} words={allWords} savedCount={saved.length} reviewed={reviewed.length} goal={goal} sessions={sessions} wide={wide} source={source} configured={Boolean(apiBase)} dueCount={dueWords(allWords, reviewSchedule).length} onPractice={openPractice} onCourses={() => navigate('courses')} onProfile={() => navigate('stats')} onLesson={item => openDetail({ kind: 'lesson', item })} onStories={() => navigate('stories')} onGames={() => navigate('games')} onReload={() => setReload(value => value + 1)}/> : null}
+            {!detail && tab === 'stories' ? <StoryLibrary /> : null}
+            {!detail && tab === 'games' ? <GamesHub words={allWords} onStart={(mode, topicWords) => { openPractice(mode); setPracticeWords(topicWords); }} /> : null}
+            {!detail && tab === 'courses' ? <VocabularyPaths words={allWords} reviewed={reviewed} onLearnTopic={topicWords => { openPractice('cards'); setPracticeWords(topicWords); }} /> : null}
             {!detail && tab === 'grammar' ? <View style={styles.stack}>
               <PageIntro icon="book" eyebrow="A1 → C2 · NGỮ PHÁP TOEIC" title="Ngữ pháp" description="Chọn cấu trúc để xem công thức, giải thích và ví dụ." tint="#9A5700" background="#FFF0DC" />
               {grammar.map(item => <Pressable key={item.id} style={styles.card} onPress={() => openDetail({ kind: 'grammar', item })}>
@@ -435,11 +420,11 @@ export default function LearningApp() {
             </View> : null}
             {!detail && tab === 'practice' ? <View style={styles.stack}>
               {practiceView ? <>
-                <PageIntro icon="target" eyebrow="PHÒNG LUYỆN" title={getModeLabel(exerciseMode)} description="Hoàn thành bài luyện và theo dõi tiến độ của bạn." tint="#9A5700" background="#FFF0DC" />
+                <PageIntro icon={exerciseMode === 'typing-game' ? 'pen' : 'target'} eyebrow={exerciseMode === 'typing-game' ? 'TRÒ CHƠI TỪ VỰNG' : 'PHÒNG LUYỆN'} title={getModeLabel(exerciseMode)} description={exerciseMode === 'typing-game' ? 'Gõ từ đang rơi trước khi chạm vạch để ghi điểm.' : 'Hoàn thành bài luyện và theo dõi tiến độ của bạn.'} tint={exerciseMode === 'typing-game' ? '#62C3F4' : '#9A5700'} background={exerciseMode === 'typing-game' ? '#183A55' : '#FFF0DC'} />
               </> : <PageIntro icon="target" eyebrow="PHÒNG LUYỆN" title="Luyện tập" description="Chọn kỹ năng bạn muốn luyện hôm nay." tint="#9A5700" background="#FFF0DC" />}
               {!practiceView ? <ModePicker mode={null} onChange={openPractice} /> : null}
               {practiceView ? <>
-              {studyModes.includes(exerciseMode) ? <StudyMode key={exerciseMode + ':' + studyRevision} mode={exerciseMode}
+              {exerciseMode === 'typing-game' ? <TypingGame key={'typing-game:' + studyRevision} words={practiceWords ?? allWords} onReview={markReviewed} onComplete={recordSession} /> : studyModes.includes(exerciseMode) ? <StudyMode key={exerciseMode + ':' + studyRevision} mode={exerciseMode}
                 words={practiceWords ?? allWords} schedule={reviewSchedule} sessions={sessions} goal={goal} reviewed={reviewed}
                 onRate={rateReview} onReview={markReviewed} onComplete={recordSession} onGoalChange={setGoal}
                 onOpen={openPractice} onRestart={() => { sessionStartedAt.current = Date.now(); setStudyRevision(value => value + 1); }} /> : exerciseMode !== 'quiz' ? <SkillExercise key={exerciseMode} mode={exerciseMode} words={practiceWords ?? allWords} onReview={markReviewed} onComplete={() => recordSession(exerciseMode === 'cards' ? 'Flashcard' : exerciseMode === 'writing' ? 'Luyện viết' : 'Luyện nói')}/> : !question && exerciseMode === 'quiz' ? <View style={styles.card}><Text style={styles.muted}>Cần ít nhất ba từ có nghĩa khác nhau để tạo câu hỏi.</Text></View> : finished ? <QuizResult score={correct} total={currentQuestions.length} onRestart={() => {

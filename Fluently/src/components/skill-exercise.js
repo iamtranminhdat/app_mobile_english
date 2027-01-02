@@ -8,8 +8,8 @@ const modeGroups = [
   { label: 'Luyện kỹ năng', items: [
     { key: 'quiz', label: 'Trắc nghiệm' }, { key: 'cards', label: 'Flashcard' },
     { key: 'listening', label: 'Nghe và chọn nghĩa' }, { key: 'dictation', label: 'Nghe chép' }, { key: 'writing', label: 'Luyện viết' }, { key: 'speaking', label: 'Giao tiếp' }, { key: 'shadowing', label: 'Shadowing' },
-    { key: 'matching', label: 'Ghép cặp' }, { key: 'fill', label: 'Điền từ' },
-    { key: 'sentence', label: 'Xếp câu' }, { key: 'exam', label: 'Kiểm tra' },
+    { key: 'matching', label: 'Ghép cặp' }, { key: 'typing-game', label: 'Luyện Gõ' }, { key: 'fill', label: 'Điền từ' },
+    { key: 'sentence', label: 'Xếp câu' }, { key: 'exam', label: 'Luyện đề TOEIC' },
   ] },
   { label: 'Theo dõi học tập', items: [
     { key: 'review', label: 'Ôn theo lịch' }, { key: 'plan', label: 'Kế hoạch' },
@@ -23,7 +23,7 @@ export function getModeLabel(mode) {
 
 export function ModePicker({ mode, onChange }) {
   const colors = [theme.brand, theme.teal, theme.green, theme.amber, theme.violet, '#D86A91'];
-  const icons = { quiz: 'target', cards: 'cards', listening: 'volume', writing: 'pen', speaking: 'mic', matching: 'cards', fill: 'pen', sentence: 'book', exam: 'target', review: 'book', plan: 'chart', badges: 'spark' };
+  const icons = { quiz: 'target', cards: 'cards', listening: 'volume', writing: 'pen', speaking: 'mic', matching: 'cards', 'typing-game': 'pen', fill: 'pen', sentence: 'book', exam: 'target', review: 'book', plan: 'chart', badges: 'spark' };
   return <View style={styles.modeGroups}>
     <Text style={styles.modeHeading}>Chọn chế độ luyện</Text>
     {modeGroups.map(group => <View key={group.label} style={styles.modeGroup}>
